@@ -122,6 +122,8 @@ table.cal td.m{border:0;background:transparent;text-align:left;padding-left:8px;
 table.cal td.d3{background:#CFEBD3;border-color:#A9D8B0}
 table.cal td.d6{background:#FADCD2;border-color:#F0B9A6}
 table.cal td.dom{background:#E8E8E8;border-color:#D8D8D8;color:var(--text-muted)}
+table.cal td.fs{background:#EEF2F8;border-color:#D7DFEC}
+.cleg .sw.fs{background:#EEF2F8;border-color:#D7DFEC}
 table.cal td.na{border-color:transparent;background:transparent}
 .cleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;width:fit-content;max-width:100%;margin-top:12px;font-size:10.5px;color:var(--text-secondary);border:1px solid var(--border);border-radius:9px;padding:6px 12px;background:var(--bg-warm)}
 .cleg b{font-family:'Space Grotesk',sans-serif;font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted)}
@@ -810,17 +812,19 @@ function renderCalendario(){
   for(let d=1; d<=31; d++) hd.append(h('th',{text:d}));
   t.append(h('thead',{}, hd));
   const b = h('tbody'), marca = ms => (ms.marca || {})[D.cats[st.cat]] || {d3:[], d6:[]};
+  const mod = esMod();
   MS.map((ms,mi)=>[ms,mi]).sort((a,b)=> (b[0].tipo === 'anio') - (a[0].tipo === 'anio')).forEach(([ms,mi])=>{      // año anterior primero
     const tr = h('tr',{}, h('td',{class:'m',text:ms.etiqueta}));
     for(let d=1; d<=31; d++){
       if(d > ms.ndias){ tr.append(h('td',{class:'na'})); continue; }
-      const fecha = new Date(ms.anio, ms.mes-1, d), dom = fecha.getDay() === 0;
-      const mc = marca(ms), cls = mc.d3.includes(d) ? 'd3' : mc.d6.includes(d) ? 'd6' : dom ? 'dom' : '';
+      const fecha = new Date(ms.anio, ms.mes-1, d), dw = fecha.getDay(), dom = dw === 0;
+      const mc = marca(ms), cls = mod ? ((dw === 0 || dw === 6) ? 'fs' : '') : mc.d3.includes(d) ? 'd3' : mc.d6.includes(d) ? 'd6' : dom ? 'dom' : '';   // Moderno: solo fines de semana
       const r = DIAS[mi][d], v = (m.sinDia || !r) ? null : mv(m,r);
-      const tx = v == null ? '' : cf(v), td = h('td',{class:cls, text: (/^-?0([.,]0*)?$/.test(tx) || (dom && D.meta.fechaBase !== 'pedido' && (v <= 0 || (m.k === 'vol' && v < 1)))) ? '' : tx});   // sin «-0» ni ceros de domingos (por fecha de pedido sí hay pedidos en domingo y se muestran)
-      td.title = DOW[fecha.getDay()]+' '+d+'-'+String(ms.mes).padStart(2,'0')+'-'+ms.anio+(v == null ? '' : ' · '+fmt(v))+(cls === 'd3' ? ' · 3% dscto.' : cls === 'd6' ? ' · 6% dscto.' : '');
+      const tx = v == null ? '' : cf(v), td = h('td',{class:cls, text: (/^-?0([.,]0*)?$/.test(tx) || (!mod && dom && D.meta.fechaBase !== 'pedido' && (v <= 0 || (m.k === 'vol' && v < 1)))) ? '' : tx});   // sin «-0» ni ceros de domingos en DEX (por fecha de pedido y en Moderno sí hay venta en domingo)
+      td.title = DOW[dw]+' '+d+'-'+String(ms.mes).padStart(2,'0')+'-'+ms.anio+(v == null ? '' : ' · '+fmt(v))+(cls === 'd3' ? ' · 3% dscto.' : cls === 'd6' ? ' · 6% dscto.' : '');
       tr.append(td);
     }
+    totalesMes(tr, m, ms, mi);      // al pasar el mouse: total del mes y total al corte
     b.append(tr);
   });
   t.append(b);
@@ -831,10 +835,34 @@ function renderCalendario(){
     sb.append(h('tr',{}, semanal(m,mi).map(v=> h('td',{text: v == null ? '' : cf(v)}))));
   });
   sm.append(sb);
-  const lg = $('#cal_leg'); lg.replaceChildren(h('b',{text:'Leyenda'}),
+  const lg = $('#cal_leg');
+  if(mod) lg.replaceChildren(h('b',{text:'Leyenda'}), h('div',{class:'it'}, h('i',{class:'sw fs'}), 'Sábado y domingo'));
+  else lg.replaceChildren(h('b',{text:'Leyenda'}),
     h('div',{class:'it'}, h('i',{class:'sw d3'}), '3% dscto.'),
     h('div',{class:'it'}, h('i',{class:'sw d6'}), '6% dscto.'),
     h('div',{class:'it'}, h('i',{class:'sw dom'}), 'Domingo'));
+}
+function totalesMes(tr, m, ms, mi){      // cada mes del calendario: total del mes completo y total acumulado al día del corte (con los filtros)
+  let rec = null;
+  for(let d=1; d<=ms.ndias; d++){ const r = DIAS[mi][d]; if(!r) continue;
+    rec = rec || {vol:0, vl:0, inv:0, ped:0, cli:0, cd:0, mix:null};
+    ['vol','vl','inv','ped','cli','cd'].forEach(k=> rec[k] += r[k] || 0); }
+  const vMes = (m.k === 'cli' || !rec) ? null : mv(m, rec);      // clientes: la suma de días no da clientes distintos
+  const wi = W.findIndex(x => x.etiqueta === ms.etiqueta), w = W[wi], vCorte = wi >= 0 ? mv(m, TOT[wi]) : null, fmt = fmtOf(m);
+  const fc = w && /^(\d{4})-(\d{2})-(\d{2})/.exec(w.fin), alCorte = fc ? ' al '+(+fc[3])+'-'+MES3[+fc[2]-1]+'-'+fc[1].slice(2) : '';
+  tr.style.cursor = 'help';
+  tr.addEventListener('pointermove', e=>{
+    tip.replaceChildren(h('div',{class:'hd',text:ms.etiqueta+' · '+mt(m)}),
+      h('div',{class:'row'}, h('span',{class:'l',text:'Total del mes'}), h('b',{text: vMes == null ? '–' : fmt(vMes)})),
+      h('div',{class:'row'}, h('span',{class:'l',text:'Total'+alCorte}), h('b',{text: vCorte != null ? fmt(vCorte) : (wi >= 0 && !TOT[wi] && vMes != null) ? 'Sin venta' : '–'})));
+    tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    let x = e.clientX + 14, y = e.clientY + 14;
+    if(x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+    if(y + r.height > innerHeight - 8) y = innerHeight - r.height - 8;
+    tip.style.left = Math.max(8,x)+'px'; tip.style.top = Math.max(8,y)+'px';
+  });
+  tr.addEventListener('pointerleave', hideTip);
 }
 function renderVentanas(){
   const av = $('#aviso'), inc = W.filter(w=>w.inc);
