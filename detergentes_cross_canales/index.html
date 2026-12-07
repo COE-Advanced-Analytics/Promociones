@@ -151,6 +151,12 @@
   table.t.sm{font-size:14px} table.t.sm th{font-size:12.5px;padding:8px 9px} table.t.sm td{padding:7px 9px}
   table.t td.c-ok{background:var(--pos-soft)} table.t td.c-mid{background:#F7ECD3} table.t td.c-bad{background:var(--neg-soft)}
   table.t td.muted{color:var(--muted2);font-size:13.5px}
+  table.t.mg{font-size:15px} table.t.mg td{padding:6px 10px;line-height:1.22} table.t.mg th{padding:9px 11px}
+  table.t td.al{font-size:13.5px;font-weight:700;line-height:1.25} table.t td.al.ok{color:#4F6B2A} table.t td.al.mid{color:#9A6A12} table.t td.al.bad{color:#A33A2A} table.t td.al.muted{color:var(--muted2)}
+  .concl .card{padding:14px 20px} .concl .card h3{font-size:18px} .concl .card p.small{font-size:14.5px}
+  .fx{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:2} .fx div{background:#fff;border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.3} .fx b.k{display:inline-block;width:22px;height:22px;border-radius:11px;background:#C65D3B;color:#fff;text-align:center;font-size:13px;line-height:22px;margin-right:6px}
+  table.t.neto{font-size:14px} table.t.neto td{padding:6px 10px} table.t.neto th{padding:7px 10px;font-size:12.5px}
+  table.t.sv{font-size:15px} table.t.sv td{padding:8px 12px;line-height:1.28} table.t.sv th{padding:9px 12px}
 </style>
 
 <!-- 1 · PORTADA -->
@@ -159,7 +165,7 @@
   <div style="position:relative;z-index:2;margin-top:auto;max-width:980px">
     <div class="eyebrow">Mesa de Promociones · Detergentes · canal DEX · ene–nov 2026 vs ene–nov 2025</div>
     <h1>En 2026 DEX vende más con menos inversión</h1>
-    <p style="font-size:21px;line-height:1.4;margin-top:20px" class="muted">Cómo se movieron volumen, inversión y GTN en el año, qué pasó en el último trimestre y qué clientes explican el crecimiento.</p>
+    <p style="font-size:21px;line-height:1.4;margin-top:20px" class="muted">Volumen, inversión y GTN: el año, el último trimestre y qué clientes explican el crecimiento.</p>
   </div>
   <div style="display:flex;gap:44px;margin-top:40px;position:relative;z-index:2">
     <div class="kpi g" style="width:250px"><div class="big">+7.8%</div><div class="lbl">volumen: de 33.3 a 35.8 mil toneladas</div></div>
@@ -181,9 +187,9 @@
     <svg class="chart" id="ch-ofi" viewBox="0 0 560 300"></svg>
   </div>
   <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px;margin-top:auto">
-    <div class="card" style="border-top:5px solid var(--green)"><p class="small"><b>BO y MA</b> crecen con menos inversión: +10% y +5% de volumen con −5% y −13% de inversión. <b>CM Sur / Centro</b> crece +7% con −29% de inversión.</p></div>
-    <div class="card" style="border-top:5px solid var(--mustard)"><p class="small"><b>PM</b> crece parejo: +7% de volumen y +7% de inversión; su GTN casi no cambia (2.9% → 3.0%).</p></div>
-    <div class="card" style="border-top:5px solid var(--red)"><p class="small"><b>B2B</b> sube la inversión +44% para crecer +5%: GTN 3.3% → 4.7%. <b>AS Lima y AS Provincia</b> también suben inversión (+27% y +10%) sin crecer.</p></div>
+    <div class="card" style="border-top:5px solid var(--green)"><p class="small"><b>BO y MA</b>: más volumen con menos inversión (+10% y +5% de volumen).</p></div>
+    <div class="card" style="border-top:5px solid var(--mustard)"><p class="small"><b>PM</b>: volumen e inversión crecen parejo; GTN casi igual.</p></div>
+    <div class="card" style="border-top:5px solid var(--red)"><p class="small"><b>B2B</b>: +44% de inversión para +5% de volumen.</p></div>
   </div>
   <div class="speaker">Ene–nov 2026 vs ene–nov 2025. Junto a cada nombre, su peso en el volumen 2026. Al pasar el cursor por cada barra se ve el GTN de 2025 y 2026. GTN por boca 2025 → 2026: BO 2.5% → 2.2%, MA 3.3% → 2.8%, PM 2.9% → 3.0%, B2B 3.3% → 4.7%. MM (0.2% del volumen) y AS-B2B/Moderno (sin venta en 2026) no se muestran.</div>
 </section>
@@ -192,7 +198,7 @@
 <section class="slide">
   <div class="logo"></div>
   <div class="head-row" style="margin-bottom:0"><div class="ic i-red"><svg><use href="#coin"/></svg></div><div class="eyebrow" style="margin:0">GTN mensual · 2025 vs 2026</div></div>
-  <h2 style="margin-top:10px">El GTN del año baja, pero en el último trimestre se ve un incremento de la inversión</h2>
+  <h2 style="margin-top:10px">El GTN baja en el año, pero sube en el último trimestre</h2>
   <div class="leg" style="margin-top:10px;position:relative;z-index:2"><span><i class="lg2 d" style="border-color:#A89A8C"></i>2025</span><span><i class="lg2" style="border-color:#C65D3B"></i>2026</span></div>
   <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:4px;position:relative;z-index:2">
     <svg class="chart" id="ch-gtn-tot" viewBox="0 0 560 320"></svg>
@@ -201,8 +207,8 @@
       <svg class="chart" id="ch-gtn-PM" viewBox="0 0 280 160"></svg><svg class="chart" id="ch-gtn-B2B" viewBox="0 0 280 160"></svg>
     </div>
   </div>
-  <div class="callout white" style="margin-top:auto">La baja del año viene de <b>ene–abr</b>: en 2025 esos meses tuvieron un GTN alto (3.7% a 5.6%) y en 2026 la inversión de esos meses fue 55% menor. Desde mayo, cada mes de 2026 está por encima de 2025. En el <b>último trimestre (sep–nov)</b> la inversión sube <b>+49%</b> y el volumen +10%: GTN 2.2% → <b>2.9%</b>. Por boca: <b>PM</b> 2.1% → 3.4% · <b>B2B</b> 3.5% → 6.1% · <b>BO</b> 1.9% → 2.4% · <b>MA</b> 2.6% → 2.9%.</div>
-  <div class="speaker">GTN = inversión (TPR + TDD) / venta neta. Cada boca tiene su propia escala vertical. Mayo 2025 tiene un GTN inusualmente bajo (0.6%): conviene confirmar con Finanzas cómo se registró la inversión de ene–may 2025. Inversión sep–nov: S/ 1.47 → 2.18 millones. MM (0.2% de la venta) no se muestra.</div>
+  <div class="callout white" style="margin-top:auto">La baja del año viene de <b>ene–abr</b>, que en 2025 tuvo inversión alta. En <b>sep–nov</b> la inversión sube <b>+49%</b> y el volumen +10%: GTN 2.2% → <b>2.9%</b>.</div>
+  <div class="speaker">GTN = inversión (TPR + TDD) / venta neta. En 2025 ene–abr tuvo un GTN de 3.7% a 5.6% y en 2026 la inversión de esos meses fue 55% menor; desde mayo cada mes de 2026 está por encima de 2025. Último trimestre por boca: <b>PM</b> 2.1% → 3.4% · <b>B2B</b> 3.5% → 6.1% · <b>BO</b> 1.9% → 2.4% · <b>MA</b> 2.6% → 2.9%. Mayo 2025 tiene un GTN inusualmente bajo (0.6%). Inversión sep–nov: S/ 1.47 → 2.18 millones. Cada boca tiene su propia escala vertical.</div>
 </section>
 
 <!-- 4 · DE DÓNDE VIENE EL CRECIMIENTO -->
@@ -215,60 +221,62 @@
     <svg class="chart" id="ch-cdi" viewBox="0 0 560 250"></svg>
   </div>
   <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px">
-    <div class="card"><h3 style="font-size:17px">Recurrentes</h3><p class="muted small">Compraron los 11 meses de 2025 (23.9 mil). Se mantiene el 99%: −5.2% de volumen con −16% de inversión.</p></div>
-    <div class="card"><h3 style="font-size:17px">Intermedios</h3><p class="muted small">Compraron 6 a 10 meses (65.3 mil). Se mantiene el 94%: −2.1% de volumen con −12% de inversión.</p></div>
-    <div class="card"><h3 style="font-size:17px">Ocasionales</h3><p class="muted small">Compraron 5 meses o menos (88.0 mil). Se mantiene el 66%: +73% de volumen con +70% de inversión.</p></div>
-    <div class="card"><h3 style="font-size:17px">Nuevos</h3><p class="muted small">No compraron en ene–nov 2025 (39.9 mil). Hoy son el 9% del volumen, con GTN 3.1%.</p></div>
+    <div class="card"><h3 style="font-size:17px">Recurrentes</h3><p class="muted small">−5.2% volumen · −16% inversión</p></div>
+    <div class="card"><h3 style="font-size:17px">Intermedios</h3><p class="muted small">−2.1% volumen · −12% inversión</p></div>
+    <div class="card"><h3 style="font-size:17px">Ocasionales</h3><p class="muted small">+73% volumen · +70% inversión</p></div>
+    <div class="card"><h3 style="font-size:17px">Nuevos</h3><p class="muted small">9% del volumen 2026</p></div>
   </div>
-  <div class="callout white" style="margin-top:auto">Comparación justa: en cada grupo se comparan <b>los mismos clientes</b> en ambos años. Aparte, 34 mil clientes de 2025 no volvieron a comprar en 2026 y restan 2,068 toneladas.</div>
-  <div class="speaker">Grupos según los meses con compra en ene–nov 2025. Recurrentes, intermedios y ocasionales incluyen solo a los clientes que compraron en ambos años; los que no compraron en 2026 van en "Se fueron". La suma de las barras da el total de DEX. El crecimiento de los ocasionales es en parte natural: se eligieron por haber comprado poco en 2025, y es esperable que vuelvan a su nivel.</div>
+  <div class="callout white" style="margin-top:auto">Mismos clientes en ambos años. Los 34 mil que no volvieron en 2026 restan 2,068 t.</div>
+  <div class="speaker">Recurrentes = compraron los 11 meses de ene–nov 2025 (23.9 mil, se mantiene el 99%); intermedios = 6 a 10 meses (65.3 mil, 94%); ocasionales = 5 meses o menos (88.0 mil, 66%); nuevos = no compraron en ene–nov 2025 (39.9 mil, GTN 3.1%). La suma de las barras da el total de DEX. El crecimiento de los ocasionales es en parte natural (rebote).</div>
 </section>
 
-<!-- 5 · COHORTES POR BOCA -->
-<section class="slide">
-  <div class="logo"></div>
-  <div class="head-row" style="margin-bottom:0"><div class="ic i-gray"><svg><use href="#funnel"/></svg></div><div class="eyebrow" style="margin:0">Grupos de clientes por boca</div></div>
-  <h2 style="margin-top:10px">BO y MA repiten el patrón; en B2B todos suben su GTN</h2>
-  <div class="body"><table class="t big coh"><tr><th>Boca</th><th class="n">Recurrentes</th><th class="n">Intermedios</th><th class="n">Ocasionales</th><th class="n">Nuevos (2026)</th><th class="n">Total boca</th></tr><tr class=hl><td><b>Total DEX</b></td><td class="n c-ok">−5% vol · <b>−0.3 pts</b> GTN</td><td class="n c-ok">−2% vol · <b>−0.3 pts</b> GTN</td><td class="n c-ok">+73% vol · <b>−0.1 pts</b> GTN<br><span class="mini">se mantiene 66%</span></td><td class="n">3,131 t · GTN 3.1%</td><td class="n">+8% vol · <b>−0.2 pts</b> GTN</td></tr><tr><td><b>BO</b></td><td class="n c-ok">−4% vol · <b>−0.3 pts</b> GTN</td><td class="n c-ok">0% vol · <b>−0.3 pts</b> GTN</td><td class="n c-ok">+87% vol · <b>−0.1 pts</b> GTN<br><span class="mini">se mantiene 71%</span></td><td class="n">1,158 t · GTN 2.3%</td><td class="n">+10% vol · <b>−0.3 pts</b> GTN</td></tr><tr><td><b>MA</b></td><td class="n c-ok">−8% vol · <b>−0.7 pts</b> GTN</td><td class="n c-ok">−6% vol · <b>−0.5 pts</b> GTN</td><td class="n c-ok">+53% vol · <b>−0.5 pts</b> GTN<br><span class="mini">se mantiene 65%</span></td><td class="n">1,156 t · GTN 3.1%</td><td class="n">+5% vol · <b>−0.6 pts</b> GTN</td></tr><tr><td><b>PM</b></td><td class="n c-ok">−3% vol · <b>−0.1 pts</b> GTN</td><td class="n c-mid">+4% vol · <b>+0.1 pts</b> GTN</td><td class="n c-bad">+108% vol · <b>+0.8 pts</b> GTN<br><span class="mini">se mantiene 73%</span></td><td class="n">404 t · GTN 3.6%</td><td class="n">+7% vol · <b>+0.1 pts</b> GTN</td></tr><tr><td><b>B2B</b></td><td class="n c-bad">−11% vol · <b>+1.1 pts</b> GTN</td><td class="n c-bad">−11% vol · <b>+0.8 pts</b> GTN</td><td class="n c-bad">+70% vol · <b>+1.0 pts</b> GTN<br><span class="mini">se mantiene 47%</span></td><td class="n">410 t · GTN 6.2%</td><td class="n">+6% vol · <b>+1.4 pts</b> GTN</td></tr></table>
-  <p class="small muted">Cada celda: variación de volumen ene–nov 26 vs 25 · cambio del GTN en puntos, con los mismos clientes en ambos años. Verde: el GTN baja; amarillo: sube menos de 0.5 pts; rojo: sube 0.5 pts o más.</p></div>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px;margin-top:auto">
-    <div class="card" style="border-top:5px solid var(--green)"><p class="small"><b>BO y MA:</b> los recurrentes compran menos (−4% y −8%) con menos inversión; el crecimiento lo ponen ocasionales y nuevos.</p></div>
-    <div class="card" style="border-top:5px solid var(--mustard)"><p class="small"><b>PM:</b> los ocasionales que se mantienen duplican su volumen (+108%), pero con +0.8 pts de GTN.</p></div>
-    <div class="card" style="border-top:5px solid var(--red)"><p class="small"><b>B2B:</b> los recurrentes caen 11% con +18% de inversión, y solo se mantiene el 47% de los ocasionales.</p></div>
-  </div>
-  <div class="speaker">Boca = boca principal del cliente (la de mayor volumen). Recurrentes = compraron los 11 meses de ene–nov 2025; intermedios = 6 a 10 meses; ocasionales = 5 meses o menos. "Se mantiene" = % de los clientes 2025 del grupo que compraron en 2026. Nuevos: volumen 2026 de clientes que no compraron en ene–nov 2025. Total boca incluye a todos los clientes (también a los que se fueron).</div>
-</section>
 
 <!-- 6 · RESULTADO RECURRENTES -->
 <section class="slide alt">
   <div class="logo"></div>
   <div class="head-row" style="margin-bottom:0"><div class="ic i-red"><svg><use href="#coin"/></svg></div><div class="eyebrow" style="margin:0">Resultado · recurrentes</div></div>
-  <h2 style="margin-top:10px">Con los recurrentes, más descuento frena la caída, pero cada tonelada defendida sale cara</h2>
-  <p class="muted" style="font-size:17px;margin-top:8px;position:relative;z-index:2">Se evalúa a los <b>recurrentes que compraron en ambos años</b> (compraron los 11 meses de ene–nov 2025 y volvieron en 2026): <b>23.7 mil clientes</b>, el <b>14% de los clientes</b> y el <b>41% del volumen 2025</b>. Cada grupo se compara con los recurrentes que mantuvieron su descuento (referencia: −2.7%).</p>
+  <h2 style="margin-top:10px">Los recurrentes que aprovecharon más las promociones cayeron menos</h2>
+  <p class="muted" style="font-size:17px;margin-top:8px;position:relative;z-index:2"><b>23.7 mil recurrentes</b> que compraron en ambos años (41% del volumen 2025). Referencia: los que no cambiaron su uso de promociones (−2.7%).</p>
   <div class="body"><div style="display:grid;grid-template-columns:440px 1fr;gap:26px;position:relative;z-index:2;align-items:center">
     <svg class="chart" id="ch-tramo" viewBox="0 0 440 310"></svg>
-    <div><table class="t sm tall"><tr><th>Grupo</th><th class="n">Clientes</th><th class="n">Var. vol.</th><th class="n">vs. referencia</th><th class="n">Inversión extra</th><th class="n">S/ por t extra</th><th class="n">% valor de la t</th></tr><tr><td>Bajó</td><td class="n">9.4 mil</td><td class="n">−9.9%</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr><tr class="hl"><td>Igual · <b>ref.</b></td><td class="n">9.7 mil</td><td class="n">−2.7%</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr><tr class="bad"><td>+0.5 a 2 pts</td><td class="n">3.9 mil</td><td class="n">−0.4%</td><td class="n">+2.2 pts · 47 t</td><td class="n">S/ 148 k</td><td class="n"><b>S/ 3,137</b></td><td class="n">44%</td></tr><tr class="bad"><td>+2 a 4 pts</td><td class="n">0.6 mil</td><td class="n">+4.0%</td><td class="n">+6.6 pts · 25 t</td><td class="n">S/ 64 k</td><td class="n"><b>S/ 2,606</b></td><td class="n">39%</td></tr><tr class="bad"><td>Más de +4 pts</td><td class="n">0.2 mil</td><td class="n">+1.4%</td><td class="n">+4.0 pts · 4 t</td><td class="n">S/ 31 k</td><td class="n"><b>S/ 7,814</b></td><td class="n">134%</td></tr></table>
-      <p class="small muted" style="margin-top:10px">Valor de la tonelada = venta bruta / volumen de cada grupo en 2026. Verde: menos de S/ 1,200 por tonelada; rojo: más de S/ 2,000.</p>
+    <div><table class="t sm tall"><tr><th>Grupo</th><th class="n">Clientes</th><th class="n">Var. vol.</th><th class="n">vs. referencia</th><th class="n">Inversión extra</th><th class="n">S/ por t extra</th><th class="n">% valor de la t</th></tr><tr><td>Bajó</td><td class="n">9.4 mil</td><td class="n">−9.9%</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr><tr class="hl"><td>Igual · <b>ref.</b></td><td class="n">9.7 mil</td><td class="n">−2.7%</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr><tr><td>+0.5 a 2 pts</td><td class="n">3.9 mil</td><td class="n">−0.4%</td><td class="n">+2.2 pts · 47 t</td><td class="n">S/ 148 k</td><td class="n"><b>S/ 3,137</b></td><td class="n">44%</td></tr><tr><td>+2 a 4 pts</td><td class="n">0.6 mil</td><td class="n">+4.0%</td><td class="n">+6.6 pts · 25 t</td><td class="n">S/ 64 k</td><td class="n"><b>S/ 2,606</b></td><td class="n">39%</td></tr><tr><td>Más de +4 pts</td><td class="n">0.2 mil</td><td class="n">+1.4%</td><td class="n">+4.0 pts · 4 t</td><td class="n">S/ 31 k</td><td class="n"><b>S/ 7,814</b></td><td class="n">134%</td></tr></table>
     </div>
   </div></div>
-  <div class="callout white">A los 4.7 mil recurrentes a los que se les subió el descuento les fue mejor que a la referencia: <b>76 toneladas defendidas</b> con <b>S/ 243 mil</b> de inversión extra, entre <b>S/ 2,606 y S/ 7,814 por tonelada</b>.</div>
-  <div class="speaker">Es una comparación, no un experimento. El descuento se registra cuando la bodega compra productos en promoción, así que "más descuento" y "más compra" se mueven juntos: los efectos pueden estar sobreestimados y conviene leerlos como un máximo. El grupo "Bajó" (−9.9%) no significa que quitar descuento haga caer tanto: si la bodega compra menos, también usa menos descuento. Quedan fuera 194 recurrentes que no compraron en 2026 (156 toneladas en 2025).</div>
+  <div class="callout white">Los que aprovecharon más las promociones sumaron <b>76 t extra</b> con <b>S/ 243 mil</b> de inversión extra. Si se paga depende del margen de cada boca (siguiente lámina).</div>
+  <div class="speaker">Las promociones se lanzan por boca: dentro de una boca todos los clientes tuvieron la misma oferta, y el GTN de cada uno muestra cuánto la aprovechó. Es una comparación, no un experimento: si los clientes que aprovechan más ya venían creciendo, o compraron justo en los meses con más promoción por otras razones, el efecto se sobreestima. El grupo "Bajó" (−9.9%) no significa que quitar descuento haga caer tanto: si la bodega compra menos, también usa menos descuento. Quedan fuera 194 recurrentes que no compraron en 2026 (156 toneladas en 2025).</div>
 </section>
 
-<!-- 7 · POR BOCA -->
+<!-- 7 · POR BOCA CON MARGEN -->
 <section class="slide">
   <div class="logo"></div>
-  <div class="head-row" style="margin-bottom:0"><div class="ic i-gray"><svg><use href="#funnel"/></svg></div><div class="eyebrow" style="margin:0">Resultado por boca · recurrentes</div></div>
-  <h2 style="margin-top:10px">El descuento extra rinde en B2B y PM; en BO solo desde +2 pts</h2>
-  <div class="body"><table class="t big"><tr><th>Boca</th><th class="n">Recurrentes</th><th class="n">Referencia (sin cambio)</th><th class="n">+0.5 a 2 pts</th><th class="n">+2 a 4 pts</th><th class="n">Más de +4 pts</th></tr><tr><td><b>PM</b></td><td class="n">5.9 mil</td><td class="n">−0.7%</td><td class="n c-mid">+5.4 pts · <b>S/ 1,486</b>/t</td><td class="n c-bad">+7.0 pts · <b>S/ 2,887</b>/t</td><td class="n muted">pocos clientes (40)</td></tr><tr><td><b>BO</b></td><td class="n">15.4 mil</td><td class="n">−0.6%</td><td class="n c-bad">−0.7 pts · <b>no rinde</b></td><td class="n c-mid">+12.6 pts · <b>S/ 1,667</b>/t</td><td class="n muted">pocos clientes (20)</td></tr><tr><td><b>MA</b></td><td class="n">0.5 mil</td><td class="n">−7.8%</td><td class="n muted">pocos clientes (46)</td><td class="n muted">pocos clientes (5)</td><td class="n muted">pocos clientes (1)</td></tr><tr><td><b>B2B</b></td><td class="n">1.8 mil</td><td class="n">−14.8%</td><td class="n c-ok">+8.5 pts · <b>S/ 626</b>/t</td><td class="n c-ok">+12.2 pts · <b>S/ 969</b>/t</td><td class="n c-bad">+9.5 pts · <b>S/ 2,727</b>/t</td></tr></table>
-  <p class="small muted">Cada celda: puntos de volumen por encima de la referencia de su boca · costo por tonelada extra. Verde: menos de S/ 1,200; amarillo: S/ 1,200 a 2,000; rojo: más de S/ 2,000 o sin efecto.</p></div>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:14px;margin-top:auto">
-    <div class="card" style="border-top:5px solid var(--green)"><h3 style="font-size:17px">B2B</h3><p class="muted small">Sin más descuento cae 15%. Responde en los tres escalones, desde S/ 626/t.</p></div>
-    <div class="card" style="border-top:5px solid var(--mustard)"><h3 style="font-size:17px">PM</h3><p class="muted small">Sin más descuento casi no cae (−0.7%). El primer escalón rinde a S/ 1,486/t; el segundo cuesta S/ 2,887/t.</p></div>
-    <div class="card" style="border-top:5px solid var(--red)"><h3 style="font-size:17px">BO</h3><p class="muted small">Sin más descuento casi no cae (−0.6%). El primer escalón no rinde: las bodegas chicas y medianas crecen +4%, pero las grandes (58% del volumen) caen 5%. Con +2 a 4 pts rinde a S/ 1,667/t.</p></div>
-    <div class="card" style="border-top:5px solid var(--red)"><h3 style="font-size:17px">MA</h3><p class="muted small">Sin más descuento cae 8%. Solo 52 recurrentes recibieron más descuento: muy pocos para medir el efecto.</p></div>
+  <div class="head-row" style="margin-bottom:0"><div class="ic i-gray"><svg><use href="#funnel"/></svg></div><div class="eyebrow" style="margin:0">Resultado por boca · recurrentes · ¿se paga?</div></div>
+  <h2 style="margin-top:10px;font-size:34px">El descuento extra se paga en PM y en B2B moderado; en BO no</h2>
+  <div class="fx" style="margin-top:8px">
+    <div><b class="k">1</b><b>Toneladas esperadas</b> = volumen 2025 × (1 + variación de los clientes que no cambiaron su uso de promociones)</div>
+    <div><b class="k">2</b><b>Toneladas extra</b> = volumen 2026 real − toneladas esperadas</div>
+    <div><b class="k">3</b><b>Ganancia</b> = toneladas extra × margen por tonelada − descuento extra</div>
   </div>
-  <div class="speaker">Boca principal del cliente = la boca donde compró más volumen. Las celdas con menos de 100 clientes no se leen. En BO, "grandes" = el 25% de bodegas con más volumen 2025 dentro de los recurrentes de BO; una posible lectura es que su GTN subió porque les cayó la venta, no porque se les dio más descuento. MM no se muestra por su tamaño (0.2% del volumen).</div>
+  <p class="small muted" style="margin-top:8px;position:relative;z-index:2"><b>Ej. PM +0.5 a 2 pts:</b> esperadas 836 × (1 −0.7%) = 830 t; reales 875 t → <b>+45 t</b>. Ganancia = 45 × S/ 4,058 − S/ 67 mil = <b>+116 mil</b>.</p>
+  <div class="body" style="padding-top:4px"><table class="t big mg"><tr><th>Boca · margen por t</th><th class="n">Sin cambio en promociones</th><th class="n">+0.5 a 2 pts</th><th class="n">+2 a 4 pts</th><th class="n">Más de +4 pts</th><th class="n">Neto</th><th>Alerta</th></tr><tr><td style="white-space:nowrap"><b>PM</b><br><span class="mini">5.9 mil clientes · S/ 4,065/t</span></td><td class="n">−0.7%</td><td class="n c-ok"><b>gana S/ 116 mil</b><br><span class="mini">+45 t extra · S/ 1,486/t</span></td><td class="n c-ok"><b>gana S/ 15 mil</b><br><span class="mini">+13 t extra · S/ 2,887/t</span></td><td class="n muted">pocos clientes (40)</td><td class="n c-ok"><b>+131 mil</b></td><td class="al ok">Se paga: seguir, con tope en +4 pts</td></tr><tr><td style="white-space:nowrap"><b>B2B</b><br><span class="mini">1.8 mil clientes · S/ 1,321/t</span></td><td class="n">−14.8%</td><td class="n c-ok"><b>gana S/ 16 mil</b><br><span class="mini">+22 t extra · S/ 626/t</span></td><td class="n c-ok"><b>gana S/ 5 mil</b><br><span class="mini">+14 t extra · S/ 969/t</span></td><td class="n c-bad"><b>pierde S/ 9 mil</b><br><span class="mini">+6 t extra · S/ 2,727/t</span></td><td class="n c-ok"><b>+11 mil</b></td><td class="al mid">Solo hasta +4 pts; más arriba pierde</td></tr><tr><td style="white-space:nowrap"><b>BO</b><br><span class="mini">15.4 mil clientes · S/ 4,113/t</span></td><td class="n">−0.6%</td><td class="n c-bad"><b>pierde S/ 74 mil</b><br><span class="mini">−5 t extra · no trajo volumen</span></td><td class="n c-ok"><b>gana S/ 18 mil</b><br><span class="mini">+7 t extra · S/ 1,667/t</span></td><td class="n muted">pocos clientes (20)</td><td class="n c-bad"><b>−56 mil</b></td><td class="al bad">El escalón más usado no rinde</td></tr><tr><td style="white-space:nowrap"><b>MA</b><br><span class="mini">0.5 mil clientes · S/ 3,170/t</span></td><td class="n">−7.8%</td><td class="n muted">pocos clientes (46)</td><td class="n muted">pocos clientes (5)</td><td class="n muted">pocos clientes (1)</td><td class="n muted">–</td><td class="al muted">Sin casos para medir</td></tr></table>
+  <p class="small muted">Margen = margen directo de los recurrentes de cada boca. Celdas con menos de 100 clientes no se leen.</p></div>
+  <div class="speaker">"Sin cambio en promociones" = variación de volumen de los recurrentes de la boca cuyo GTN no cambió (±0.5 pts): aprovecharon las promociones igual que en 2025. Descuento extra = inversión 2026 − lo que habría costado mantener su GTN 2025. Las toneladas extra salen de una diferencia chica: si la referencia se mueve 1 punto, BO +0.5 a 2 sigue perdiendo (−S/ 44 a −104 mil) y PM +0.5 a 2 sigue ganando (+S/ 82 a 150 mil). En BO, las bodegas chicas y medianas del primer escalón crecen +4%, pero las grandes (58% del volumen) caen 5%.</div>
+</section>
+
+<!-- 8 · ¿SIRVE AUMENTAR LA INVERSIÓN? -->
+<section class="slide alt">
+  <div class="logo"></div>
+  <div class="head-row" style="margin-bottom:0"><div class="ic i-red"><svg><use href="#scale"/></svg></div><div class="eyebrow" style="margin:0">¿Sirve aumentar la inversión? · por boca</div></div>
+  <h2 style="margin-top:10px;font-size:34px">El descuento extra se paga en PM, BO y MA; en B2B apenas</h2>
+  <div class="body">
+  <table class="t sv"><tr><th>Boca</th><th class="n">Año: volumen · inversión</th><th class="n">Últ. trimestre: volumen · inversión</th><th class="n">Descuento extra (rec. + int. + oca.)</th><th class="n">Lo que devolvió</th><th>¿Sirve aumentar?</th></tr>
+    <tr><td><b>PM</b></td><td class="n">+7% · +7%</td><td class="n">+11% · +83%</td><td class="n">S/ 323 mil → +483 t</td><td class="n c-ok"><b>S/ 6.1</b> por cada S/ 1<br><span class="mini">neto +1,652 mil · recurrentes: S/ 2.3</span></td><td class="al ok">Sí<br><span class="mini" style="font-weight:400">Se paga en los tres grupos.</span></td></tr>
+    <tr><td><b>B2B</b></td><td class="n">+5% · +44%</td><td class="n">+10% · +93%</td><td class="n">S/ 126 mil → +108 t</td><td class="n c-ok"><b>S/ 1.3</b> por cada S/ 1<br><span class="mini">neto +34 mil · recurrentes: S/ 1.3</span></td><td class="al mid">Con cuidado<br><span class="mini" style="font-weight:400">Apenas se paga: intermedios pierden y pasar de +4 pts pierde.</span></td></tr>
+    <tr><td><b>BO</b></td><td class="n">+10% · −5%</td><td class="n">+13% · +48%</td><td class="n">S/ 344 mil → +377 t</td><td class="n c-ok"><b>S/ 4.6</b> por cada S/ 1<br><span class="mini">neto +1,228 mil · recurrentes: S/ 0.1</span></td><td class="al ok">Sí, salvo en recurrentes<br><span class="mini" style="font-weight:400">En recurrentes el escalón más usado no trajo volumen.</span></td></tr>
+    <tr><td><b>MA</b></td><td class="n">+5% · −13%</td><td class="n">+4% · +20%</td><td class="n">S/ 125 mil → +277 t</td><td class="n c-ok"><b>S/ 7.5</b> por cada S/ 1<br><span class="mini">neto +806 mil · recurrentes: sin casos</span></td><td class="al ok">Sí<br><span class="mini" style="font-weight:400">Responden intermedios y ocasionales; en recurrentes no hay casos.</span></td></tr>
+  </table>
+  <p class="small muted">Último trimestre = sep–nov 26 vs 25. Descuento extra: recurrentes + intermedios + ocasionales que compraron en ambos años, cada grupo contra su referencia.</p></div>
+  <div class="callout white">Neto total: <b>+3,720 mil</b> sobre S/ 918 mil de descuento extra. Ojo: el 62% viene de ocasionales (rebote); sin ellos, +1,406 mil.</div>
+  <div class="speaker">"Lo que devolvió" = margen de las toneladas extra por cada sol de descuento extra (más de S/ 1 = se paga). Suma recurrentes, intermedios y ocasionales, cada grupo contra su propia referencia (celdas con 100 clientes o más). Los ocasionales crecen mucho aunque no cambie nada (rebote): conviene leer también el neto sin ellos. El dato de recurrentes va debajo de cada valor. Margen = margen directo.</div>
 </section>
 
 <!-- 8 · CONCLUSIÓN -->
@@ -276,41 +284,18 @@
   <div class="logo"></div>
   <div class="eyebrow">Conclusión</div>
   <h2>Lo que podemos decir hoy</h2>
-  <div class="body"><div class="grid" style="grid-template-columns:1fr 1fr;gap:20px">
-    <div class="card" style="border-top:6px solid var(--green)"><h3 style="margin-bottom:6px">El año fue eficiente</h3><p class="muted small">+7.8% de volumen con −2.1% de inversión; el GTN pasó de 2.9% a 2.6%. Parte de la mejora viene de que ene–abr 2025 tuvo una inversión alta.</p></div>
-    <div class="card" style="border-top:6px solid var(--mustard)"><h3 style="margin-bottom:6px">Se ve un incremento de inversión en el último trimestre</h3><p class="muted small">En sep–nov la inversión sube +49% y el volumen +10%: GTN 2.2% → 2.9%. El incremento es mayor en B2B (+93%) y PM (+83%).</p></div>
-    <div class="card" style="border-top:6px solid var(--green)"><h3 style="margin-bottom:6px">El crecimiento viene de ocasionales y nuevos</h3><p class="muted small">Los ocasionales que se mantienen suman 2,527 t y los nuevos 3,131 t. Los recurrentes bajan 697 t y los clientes que se fueron restan 2,068 t.</p></div>
-    <div class="card" style="border-top:6px solid var(--red)"><h3 style="margin-bottom:6px">B2B es la excepción</h3><p class="muted small">+44% de inversión para +5% de volumen; el GTN pasó de 3.3% a 4.7% y sube en todos sus grupos de clientes.</p></div>
-  </div></div>
-  <p class="small muted">Comparación entre clientes, no un experimento: los efectos del descuento pueden estar sobreestimados. Para saber qué escalón se paga hace falta el margen bruto de Detergentes.</p>
-  <div class="speaker">Confianza alta en la foto general (volumen, inversión, GTN y origen del crecimiento). Confianza media en el costo por tonelada: depende del supuesto de que los grupos con más descuento habrían caído como la referencia.</div>
+  <div class="body" style="gap:12px;padding:4px 0"><div class="grid concl" style="grid-template-columns:1fr 1fr;gap:12px">
+    <div class="card" style="border-top:6px solid var(--green)"><h3 style="margin-bottom:6px">El año fue eficiente</h3><p class="muted small">+7.8% de volumen con −2.1% de inversión; GTN 2.9% → 2.6%.</p></div>
+    <div class="card" style="border-top:6px solid var(--mustard)"><h3 style="margin-bottom:6px">Se ve un incremento de inversión en el último trimestre</h3><p class="muted small">Sep–nov: inversión +49%, volumen +10%; GTN 2.2% → 2.9%.</p></div>
+    <div class="card" style="border-top:6px solid var(--green)"><h3 style="margin-bottom:6px">El crecimiento viene de ocasionales y nuevos</h3><p class="muted small">Ocasionales +2,527 t y nuevos +3,131 t; recurrentes −697 t.</p></div>
+    <div class="card" style="border-top:6px solid var(--red)"><h3 style="margin-bottom:6px">B2B es la excepción</h3><p class="muted small">+44% de inversión para +5% de volumen; GTN 3.3% → 4.7%.</p></div>
+  </div>
+  <table class="t sv neto"><tr><th>Neto del descuento extra (S/)</th><th class="n">PM</th><th class="n">B2B</th><th class="n">BO</th><th class="n">MA</th><th class="n">Total</th><th class="n">Descuento extra</th><th>Cómo leerlo</th></tr><tr><td><b>Recurrentes</b></td><td class="n c-ok">+131 mil</td><td class="n c-ok">+11 mil</td><td class="n c-bad">−56 mil</td><td class="n muted">–</td><td class="n c-ok"><b>+87 mil</b></td><td class="n">S/ 214 mil</td><td class="mini">lectura principal</td></tr><tr><td><b>Intermedios</b></td><td class="n c-ok">+865 mil</td><td class="n c-bad">−36 mil</td><td class="n c-ok">+398 mil</td><td class="n c-ok">+92 mil</td><td class="n c-ok"><b>+1,319 mil</b></td><td class="n">S/ 383 mil</td><td class="mini">lectura complementaria</td></tr><tr><td><b>Ocasionales</b></td><td class="n c-ok">+655 mil</td><td class="n c-ok">+59 mil</td><td class="n c-ok">+886 mil</td><td class="n c-ok">+713 mil</td><td class="n c-ok"><b>+2,314 mil</b></td><td class="n">S/ 320 mil</td><td class="mini">solo referencia</td></tr><tr class="hl"><td><b>Total</b></td><td class="n c-ok">+1,652 mil</td><td class="n c-ok">+34 mil</td><td class="n c-ok">+1,228 mil</td><td class="n c-ok">+806 mil</td><td class="n c-ok"><b>+3,720 mil</b></td><td class="n">S/ 918 mil</td><td></td></tr></table>
+  </div>
+  <p class="small muted">Neto = toneladas extra × margen − descuento extra. Ocasionales solo como referencia (rebote).</p>
+  <div class="speaker">Cada grupo se compara contra su propia referencia, con los clientes que compraron en ambos años; celdas con menos de 100 clientes no se suman. Las promociones se lanzan por boca: el GTN distinto refleja cuánto aprovechó cada cliente. Confianza alta en la foto general; confianza media en el neto, que supone que los clientes que aprovecharon más las promociones habrían caído como la referencia.</div>
 </section>
 
-<!-- 9 · PARA DECIDIR Y SIGUIENTE PASO -->
-<section class="slide">
-  <div class="logo"></div>
-  <div class="head-row" style="margin-bottom:0"><div class="ic i-red"><svg><use href="#flag"/></svg></div><div class="eyebrow" style="margin:0">Para decidir</div></div>
-  <h2 style="margin-top:10px">Mantener la inversión total y ajustar dónde va</h2>
-  <div class="body"><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:20px">
-    <div class="card" style="border-top:6px solid var(--red)">
-      <span class="tag t-cer">B2B</span>
-      <h3 style="margin:10px 0 6px">Revisar la mecánica antes de sumar presupuesto</h3>
-      <p class="muted small">La inversión sube +44% y el GTN +1.4 pts, con poco volumen a cambio. En sep–nov su GTN llega a 6.1%.</p>
-    </div>
-    <div class="card" style="border-top:6px solid var(--mustard)">
-      <span class="tag t-neu">Último trimestre</span>
-      <h3 style="margin:10px 0 6px">Seguir el GTN mes a mes</h3>
-      <p class="muted small">Confirmar si el incremento de sep–nov (+49% de inversión) responde a una campaña planificada y qué volumen trae, sobre todo en PM y B2B.</p>
-    </div>
-    <div class="card" style="border-top:6px solid var(--green)">
-      <span class="tag t-gal">Recurrentes y crecimiento</span>
-      <h3 style="margin:10px 0 6px">Tope al descuento extra; foco en ganar y retener</h3>
-      <p class="muted small">Cada tonelada defendida en recurrentes cuesta desde S/ 2,606. El crecimiento viene de ocasionales y nuevos, y los clientes que se fueron restan 2,068 t.</p>
-    </div>
-  </div></div>
-  <div class="callout white"><b>Siguiente paso:</b> (1) con el margen bruto de Finanzas, saber qué escalón de descuento deja ganancia; (2) entender por qué compran menos los recurrentes (precio, competencia u otro canal); (3) medir cuántos clientes nuevos se quedan.</div>
-  <div class="speaker">Recomendaciones con la evidencia actual. El tope al descuento extra es preliminar: se confirma o ajusta con el margen bruto.</div>
-</section>
 
 <script>
 (function(){
@@ -409,8 +394,8 @@
     });
     el('line',{x1:L,x2:R,y1:Y(D.ref),y2:Y(D.ref),stroke:'#2B2420','stroke-width':1.2,'stroke-dasharray':'5 4'},s);
     el('text',{x:R,y:Y(D.ref)+16,'text-anchor':'end','font-size':12,'font-weight':700,fill:'#2B2420'},s,'referencia '+sg(D.ref,1)+'%');
-    el('text',{x:L+sp*.5,y:B+40,'text-anchor':'middle',class:'ax','font-weight':'700'},s,'← menos descuento');
-    el('text',{x:R,y:B+40,'text-anchor':'end',class:'ax','font-weight':'700'},s,'más descuento →');
+    el('text',{x:L+sp*.5,y:B+40,'text-anchor':'middle',class:'ax','font-weight':'700'},s,'← menos promoción');
+    el('text',{x:R,y:B+40,'text-anchor':'end',class:'ax','font-weight':'700'},s,'más promoción →');
   })();
 })();
 </script>
