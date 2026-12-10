@@ -795,15 +795,15 @@ function semanal(m, mi){               // promedio de la métrica por semana, si
   });
 }
 function sumaDias(mi, hasta){        // suma de los días 1..hasta del mes mi del calendario (con los filtros actuales)
-  const s = {vl:0}; let hay = false;
-  for(let d=1; d<=hasta; d++){ const r = DIAS[mi][d]; if(!r) continue; hay = true; s.vl += r.vl; }
+  const s = {vol:0}; let hay = false;
+  for(let d=1; d<=hasta; d++){ const r = DIAS[mi][d]; if(!r) continue; hay = true; s.vol += r.vol; }
   return hay ? s : null;
 }
-function tipMes(e, ms, mi, m){         // pop-up del mes: monto neto del mes completo y hasta el día del corte
+function tipMes(e, ms, mi, m){         // pop-up del mes: volumen del mes completo y hasta el día del corte
   const cd = +D.meta.corteDia || 0, dc = Math.min(cd, ms.ndias);
   const tot = sumaDias(mi, ms.ndias), cor = sumaDias(mi, dc);
-  const mto = r => r ? 'S/ '+fmtN(r.vl,0) : '–';
-  tip.replaceChildren(h('div',{class:'hd',text:ms.etiqueta+' · Monto neto'}),
+  const mto = r => r ? MET[0].f(r.vol) : '–';      // volumen en tn
+  tip.replaceChildren(h('div',{class:'hd',text:ms.etiqueta+' · Volumen'}),
     h('div',{class:'row'}, h('span',{class:'l',text: ms.tipo === 'actual' ? 'Mes a la fecha' : 'Mes completo'}), h('b',{text:mto(tot)})),
     h('div',{class:'row'}, h('span',{class:'l',text:'Al corte (1 al '+dc+')'}), h('b',{text:mto(cor)})));
   tip.hidden = false;
