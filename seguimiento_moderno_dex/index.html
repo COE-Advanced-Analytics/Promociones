@@ -93,8 +93,8 @@ tr.tot td{background:var(--bg-warm);font-weight:700;color:var(--text-primary)}
 letter-spacing:.6px;color:var(--text-muted)}
 .fsel{appearance:auto;border:1px solid var(--border);background:var(--bg-card);font-family:'DM Sans',sans-serif;font-size:11.5px;
 font-weight:500;color:var(--text-secondary);padding:6px 8px;border-radius:8px;width:100%;cursor:pointer;text-overflow:ellipsis}
-.msel{position:relative}.msel summary{cursor:pointer;list-style:none;min-width:90px}.msel summary::-webkit-details-marker{display:none}
-.mpanel{position:absolute;z-index:40;top:100%;left:0;margin-top:4px;min-width:140px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-sm);padding:8px;display:flex;flex-direction:column;gap:6px}
+.msel{position:relative}.msel summary{cursor:pointer;list-style:none;min-width:90px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.msel summary::-webkit-details-marker{display:none}
+.mpanel{position:absolute;z-index:40;top:100%;left:0;margin-top:4px;min-width:140px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-sm);padding:8px;display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
 .mopt{display:flex;align-items:center;gap:7px;font-size:11.5px;cursor:pointer;white-space:nowrap}
 .fsel:hover{border-color:var(--text-muted)}
 .fsel.on{border-color:var(--coral);background:var(--coral-light);color:var(--coral-dark);font-weight:600}
@@ -299,7 +299,9 @@ const tickOf = m => (m.adit && st.modo === 'prom') ? m.tp : m.tick;
 
 /* ---------- datos ---------- */
 let MF, GF, GM, GRU, NOB2B, SEGX, W, NW, LY, IMES, NMESES, xs, NDIM, CANAL, FAM, MAT, MULTI, NCAT, P, NP, PD, C, NC, DY, ND, MS, PCAT, NOF, RANKS, RANK, DIMCAT;   // se llenan en cargarDatos()
-let BOCA = 0, DIM0 = 0;      // BOCA: dimensión con selección múltiple (solo DEX; en Moderno no hay boca = -1) · DIM0: apertura por defecto
+let BOCA = 0, DIM0 = 0, MSEL = new Set();      // MSEL: dimensiones con selección múltiple (boca y compañía; F[k] = máscara: suma de 2^v)
+const bit = (F,v) => F >= 0 && v >= 0 && Math.floor(F / 2 ** v) % 2 === 1;      // ¿el valor v está marcado en la máscara F? (aritmética: admite hasta 52 valores)
+      // BOCA: dimensión con selección múltiple (solo DEX; en Moderno no hay boca = -1) · DIM0: apertura por defecto
 const esMod = () => !!(D && D.meta.canal === 'moderno');      // canal Moderno: grow_cliente_detalle por fec_venta (solo volumen y monto)
 const metList = () => esMod() ? MET.filter(m => m.k === 'vol' || m.k === 'vl') : MET;
 const isAnio = i => W[i].tipo === 'anio';
@@ -307,7 +309,7 @@ const FM = (F, dimAbre) => (FAM >= 0 && (F[FAM] >= 0 || dimAbre === FAM)) || (MA
 
 /* perfiles que cumplen los filtros F. Al abrir por canal se usan las filas por canal; si no, la regla del filtro de canal
    (-1 = filas «todos los canales», que ya traen los clientes sin duplicar) */
-const pasa = (k,F,v) => F[k] < 0 || (k === BOCA ? (v >= 0 && ((F[k] >> v) & 1) === 1) : v === F[k]);     // boca admite varios valores (F[BOCA] = máscara de bits); el resto, uno
+const pasa = (k,F,v) => F[k] < 0 || (MSEL.has(k) ? bit(F[k], v) : v === F[k]);     // boca admite varios valores (F[BOCA] = máscara de bits); el resto, uno
 function perfOk(F, dimAbre, skip){        // skip: dimensión cuyo filtro se ignora (para calcular las opciones que quedan disponibles)
   const ok = new Uint8Array(NP);
   const fam = (FAM >= 0 && skip !== FAM) ? F[FAM] : -1, mat = (MAT >= 0 && skip !== MAT) ? F[MAT] : -1, gru = (GRU >= 0 && skip !== GRU) ? F[GRU] : -1;
@@ -395,6 +397,7 @@ function cargarDatos(Dn){            // (re)arma todo lo que depende de los dato
   xs = W.map((w,i)=> i + ((LY >= 0 && i > LY) ? .7 : 0));
   W.forEach(w=>{ w.inc = w.tipo === 'actual' && !!(w.fecha_max && (Date.parse(w.fin) - Date.parse(w.fecha_max)) / 864e5 > 1); });   // solo el corte actual; la data llega siempre hasta el día anterior (hoy - 1), así que un día de atraso es lo normal
   BOCA = D.dims.findIndex(d => d.key === 'boca'); DIM0 = BOCA >= 0 ? BOCA : 0;
+  MSEL = new Set(D.dims.map((d,k)=> (d.key === 'boca' || d.key === 'compania') && d.valores.length <= 52 ? k : -1).filter(k => k >= 0));
   NDIM = D.dims.length; CANAL =D.dims.findIndex(d => d.key === 'canal');
   FAM = D.dims.findIndex(d => d.key === 'familia'); MAT = D.dims.findIndex(d => d.key === 'material'); GRU = D.dims.findIndex(d => d.key === 'grupo');
   MULTI = new Set([CANAL, FAM, MAT, GRU].filter(k => k >= 0));      // dimensiones con filas «todos» (-1) que no se suman entre valores (distintos exactos)
@@ -438,7 +441,7 @@ function normalizar(){                // si un filtro quedó sin datos con la nu
     for(let k=0;k<NDIM;k++){
       if(st.f[k] < 0) continue;
       const av = disponibles(k);
-      if(k === BOCA){ let m = 0; av.forEach(v=>{ if(v >= 0 && ((st.f[k] >> v) & 1)) m |= 1 << v; }); if(m !== st.f[k]){ st.f[k] = m || -1; ch = true; } }
+      if(MSEL.has(k)){ let m = 0; av.forEach(v=>{ if(bit(st.f[k], v)) m += 2 ** v; }); if((m || -1) !== st.f[k]){ st.f[k] = m || -1; ch = true; } }
       else if(!av.has(st.f[k])){ st.f[k] = -1; ch = true; }
     }
     if(!ch) break;
@@ -652,7 +655,7 @@ function irA(cat, fecha, canal){
     document.title = D.meta.titulo.split(' · ')[0]+' · '+textoCorte();
     if(!UI){
       UI = true; iniciarCats(); iniciarFiltros(); UI_CANAL = canal;
-      if(HQ.has('f')) HQ.get('f').split(',').forEach((v,k)=>{ if(k < NDIM) st.f[k] = (k === BOCA && +v >= 0) ? 1 << +v : +v; });
+      if(HQ.has('f')) HQ.get('f').split(',').forEach((v,k)=>{ if(k < NDIM) st.f[k] = (MSEL.has(k) && +v >= 0) ? 2 ** +v : +v; });
       if(HQ.has('dim')) st.dim = +HQ.get('dim'); if(HQ.has('met')) st.met = HQ.get('met');
       if(HQ.has('modo') && !mod) st.modo = HQ.get('modo') === 'prom' ? 'prom' : 'total';
     } else if(UI_CANAL !== canal){ iniciarFiltros(); UI_CANAL = canal; }      // DEX <-> Moderno: cambian los filtros, las métricas y «Abrir por»
@@ -679,8 +682,8 @@ function iniciarFiltros(){            // se rearma al cambiar de canal (DEX y Mo
     SEL[key] = s; (box || f).append(h('div',{class:'cgrp'}, h('span',{class:'clab',text:label}), s));
   };
   D.dims.forEach((dm,k)=>{
-    if(k !== BOCA){ mk('d'+k, dm.label, v=>{ st.f[k] = v; actualizar(); }); return; }
-    const dt = h('details',{class:'msel'}), sm = h('summary',{class:'fsel',text:'Todos'}), pn = h('div',{class:'mpanel'});    // boca: selección múltiple
+    if(!MSEL.has(k)){ mk('d'+k, dm.label, v=>{ st.f[k] = v; actualizar(); }); return; }
+    const dt = h('details',{class:'msel'}), sm = h('summary',{class:'fsel',text:'Todos'}), pn = h('div',{class:'mpanel'});    // boca y compañía: selección múltiple
     dt.append(sm, pn); SEL['d'+k] = dt; f.append(h('div',{class:'cgrp'}, h('span',{class:'clab',text:dm.label}), dt));
   });
   if(!iniciarFiltros.doc){ iniciarFiltros.doc = true; document.addEventListener('click', e=>{ document.querySelectorAll('details.msel[open]').forEach(d=>{ if(!d.contains(e.target)) d.open = false; }); }); }
@@ -708,14 +711,14 @@ function iniciarFiltros(){            // se rearma al cambiar de canal (DEX y Mo
   f.append(h('div',{class:'cgrp'}, h('span',{class:'clab',text:' '}),
     h('button',{class:'btn',type:'button',text:'Limpiar filtros',onclick:()=>{ st.f = NOF.slice(); actualizar(); }})));
 }
-function multiBoca(dt, av){          // casillas de boca disponibles; sin ninguna marcada = todas
-  const pn = dt.querySelector('.mpanel'), sm = dt.querySelector('summary'), F = st.f[BOCA];
-  const marca = v => F >= 0 && ((F >> v) & 1) === 1;
-  const aplicar = () => { let m = 0; pn.querySelectorAll('input').forEach(i=>{ if(i.checked) m |= 1 << +i.value; }); st.f[BOCA] = m || -1; actualizar(); };
-  pn.replaceChildren(...av.map(v=> h('label',{class:'mopt'}, h('input',{type:'checkbox',value:v,...(marca(v) ? {checked:''} : {}),onchange:aplicar}), nombreVal(BOCA,v))),
-    h('button',{class:'btn',type:'button',text:'Todos',onclick:()=>{ st.f[BOCA] = -1; actualizar(); }}));
-  const sel = av.filter(marca).map(v=>nombreVal(BOCA,v));
-  sm.textContent = sel.length ? sel.join(', ') : 'Todos'; sm.classList.toggle('on', sel.length > 0);
+function multiSel(dt, av, k){        // casillas de boca / compañía disponibles; sin ninguna marcada = todas
+  const pn = dt.querySelector('.mpanel'), sm = dt.querySelector('summary'), F = st.f[k];
+  const marca = v => bit(F, v);
+  const aplicar = () => { let m = 0; pn.querySelectorAll('input').forEach(i=>{ if(i.checked) m += 2 ** +i.value; }); st.f[k] = m || -1; actualizar(); };
+  pn.replaceChildren(...av.map(v=> h('label',{class:'mopt'}, h('input',{type:'checkbox',value:v,...(marca(v) ? {checked:''} : {}),onchange:aplicar}), nombreVal(k,v))),
+    h('button',{class:'btn',type:'button',text:'Todos',onclick:()=>{ st.f[k] = -1; actualizar(); }}));
+  const sel = av.filter(marca).map(v=>nombreVal(k,v));
+  sm.textContent = !sel.length ? 'Todos' : sel.length <= 2 ? sel.join(', ') : sel.length+' seleccionadas'; sm.title = sel.join('\n'); sm.classList.toggle('on', sel.length > 0);
 }
 function refrescarFiltros(){
   if(st.dim === FAM && MAT >= 0 && st.f[MAT] >= 0) st.dim = DIM0;       // con un material elegido no se abre por familia
@@ -726,7 +729,7 @@ function refrescarFiltros(){
   const fmSel = [FAM, MAT, GRU].some(k => k >= 0 && st.f[k] >= 0);
   D.dims.forEach((dm,k)=>{
     const av = [...disponibles(k)].filter(v=> v >= 0 && !ocultoFiltro(k,v)).sort((a,b)=> ordenFijo(k,a) != null ? ordenFijo(k,a) - ordenFijo(k,b) : nombreVal(k,a).localeCompare(nombreVal(k,b),'es'));
-    if(k === BOCA) multiBoca(SEL['d'+k], av);
+    if(MSEL.has(k)) multiSel(SEL['d'+k], av, k);
     else poblar(SEL['d'+k], [[-1,'Todos'], ...av.map(v=>[v, nombreVal(k,v)])], st.f[k]);
     SEL['d'+k].parentElement.hidden = dimFuera(k) || !av.length && (k === FAM || k === MAT || k === GRU || fmSel);       // grupo/familia/material solo si hay datos; un filtro sin opciones solo se oculta cuando hay uno de ellos elegido
   });
