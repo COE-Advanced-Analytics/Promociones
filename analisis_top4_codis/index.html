@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan Sell In 2027 · Codis piloto</title>
+<style>
+  :root { --azul: #1F3864; --texto: #1f1f1f; --gris: #5f6368; --gris2: #8a8f98; --linea: #E3E6EA; --fondo: #F5F7FA;
+          --verde: #2E6B34; --verde-f: #E5F2E6; --ambar: #7A5A00; --ambar-f: #FFF3CD; --rojo: #A12B2B;
+          --s-real: #595959; --s-plan: #257de0; --s-iner: #f47230; --grid: #ECEEF1; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color: var(--texto); margin: 0; background: #fff; line-height: 1.45; font-size: 14px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 36px 32px 56px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--linea); padding-bottom: 14px; }
+  h1 { color: var(--azul); font-size: 26px; margin: 0; letter-spacing: -0.2px; }
+  .sub { color: var(--gris); font-size: 13px; margin: 4px 0 0; }
+  .fecha { color: var(--gris); font-size: 12px; white-space: nowrap; }
+  h2 { color: var(--azul); font-size: 18px; margin: 40px 0 4px; }
+  .bajada { color: var(--gris); margin: 0 0 14px; max-width: 760px; }
+  .n { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 0; }
+  .kpi { background: var(--fondo); border-radius: 8px; padding: 14px 16px; }
+  .kpi .l { font-size: 12px; color: var(--gris); text-transform: uppercase; letter-spacing: .4px; }
+  .kpi .v { font-size: 26px; font-weight: bold; color: var(--azul); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi .d { font-size: 12px; color: var(--gris); }
+  .kpi .d b { color: var(--verde); }
+  .mensajes { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+  .mensajes li { display: grid; grid-template-columns: 26px 1fr; align-items: start; }
+  .mensajes .num { width: 20px; height: 20px; border-radius: 50%; background: var(--azul); color: #fff; font-size: 11px;
+                   font-weight: bold; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+
+  /* Tablas */
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th { font-size: 11.5px; color: var(--gris); font-weight: bold; text-align: left; padding: 6px 8px; border-bottom: 1px solid #C9CDD2; }
+  th.grupo { text-align: center; color: var(--azul); font-size: 12px; border-bottom: 2px solid var(--azul); padding-bottom: 4px; }
+  th.sep, td.sep { border-left: 12px solid #fff; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--linea); }
+  tbody tr:hover td { background: #FAFBFC; }
+  tr.total td { font-weight: bold; border-top: 1px solid #9AA0A6; border-bottom: none; }
+  td.nom { font-weight: bold; }
+  .var { color: var(--verde); }
+  .neg { color: var(--rojo); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; background: var(--verde-f); color: var(--verde); white-space: nowrap; }
+  .tag.a { background: var(--ambar-f); color: var(--ambar); }
+  .alerta { color: var(--ambar); font-weight: bold; }
+  .nota { color: var(--gris); font-size: 12px; margin: 8px 0 0; }
+
+  /* Explorador */
+  .panel { border: 1px solid var(--linea); border-radius: 10px; padding: 16px 18px 12px; }
+  .metricas { display: inline-flex; flex-wrap: wrap; border: 1px solid #C9CDD2; border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+  .metricas button { font: 13px Arial, sans-serif; border: 0; border-right: 1px solid #C9CDD2; background: #fff; color: var(--texto);
+                     padding: 7px 14px; cursor: pointer; }
+  .metricas button:last-child { border-right: 0; }
+  .metricas button[aria-pressed="true"] { background: var(--azul); color: #fff; }
+  .metricas button:focus-visible, .chip:focus-visible { outline: 2px solid var(--s-plan); outline-offset: 2px; }
+  .fila-filtro { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; }
+  .fila-filtro .lbl { flex: 0 0 76px; font-size: 12px; font-weight: bold; color: var(--gris); padding-top: 5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: 12px Arial, sans-serif; border: 1px solid #C9CDD2; background: #fff; color: #333; border-radius: 14px;
+          padding: 4px 10px; cursor: pointer; }
+  .chip:hover { border-color: var(--azul); }
+  .chip[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .chip.limpiar { border-style: dashed; color: var(--gris); }
+  .aviso { font-size: 12px; color: var(--gris); padding-top: 5px; }
+  .totales { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+  .totales > div { border-left: 3px solid var(--linea); padding: 2px 10px; }
+  .totales .v { font-size: 19px; font-weight: bold; font-variant-numeric: tabular-nums; }
+  .totales .l { font-size: 12px; color: var(--gris); display: flex; align-items: center; gap: 6px; }
+  .key { display: inline-block; width: 16px; height: 0; border-top: 2px solid; }
+  .key.dash { border-top-style: dashed; }
+  .grafico { position: relative; }
+  .grafico svg { width: 100%; height: auto; display: block; }
+  .grafico text, .mini text { font-family: Arial, sans-serif; }
+  .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid #C9CDD2; border-radius: 6px;
+         padding: 7px 10px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+  .tip .t { font-weight: bold; margin-bottom: 4px; color: var(--gris); }
+  .tip .r { display: flex; align-items: center; gap: 6px; }
+  .tip .r b { min-width: 60px; text-align: right; }
+  .tip .r span:last-child { color: var(--gris); }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: var(--azul); font-size: 13px; font-weight: bold; }
+  table.mensual { font-size: 12px; margin-top: 8px; }
+  table.mensual th, table.mensual td { padding: 5px 6px; }
+
+  /* Cadena del cálculo */
+  .cadena { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 6px 0 4px; }
+  .paso { flex: 1 1 0; min-width: 120px; background: var(--fondo); border-radius: 8px; padding: 10px 12px; }
+  .paso .o { font-size: 11px; color: var(--gris); }
+  .paso .r { font-weight: bold; color: var(--azul); font-size: 14px; margin-top: 2px; }
+  .paso .f { font-size: 12px; margin-top: 6px; color: var(--texto); }
+  .flecha { display: flex; align-items: center; color: var(--gris2); font-size: 18px; }
+  .detalle li { margin: 4px 0; }
+
+  /* Caso ROMA */
+  .caso { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin-top: 16px; border: 1px solid var(--linea);
+          border-radius: 10px; padding: 14px 18px; }
+  .caso h3 { margin: 0 0 8px; font-size: 15px; color: var(--azul); }
+  .caso ul { margin: 0; padding-left: 18px; }
+  .caso li { margin: 6px 0; }
+  .mini svg { width: 100%; height: auto; display: block; }
+  .leyenda { display: flex; gap: 14px; font-size: 12px; color: var(--gris); margin-bottom: 4px; }
+  .leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Decisiones */
+  .decisiones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--linea); }
+  .decisiones li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--linea); }
+  .decisiones .t { font-weight: bold; color: var(--azul); }
+
+  @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, 1fr); } .caso { grid-template-columns: 1fr; }
+                              .decisiones li { grid-template-columns: 1fr; gap: 2px; } }
+  @media print { main { padding: 0; } .metricas, .fila-filtro { display: none; } section, table, .kpis { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Plan 2027 · Codis piloto</h1>
+      <p class="sub">Sell In, Sell Out, clientes con compra y ticket · VALE'M · ROMA · 365 · Andina</p>
+    </div>
+    <div class="fecha">Actualizado al 17 de diciembre de 2026</div>
+  </header>
+
+  <!-- 1. Resumen -->
+  <div class="kpis">
+    <div class="kpi"><div class="l">Sell In</div><div class="v">6,798 t</div><div class="d"><b>+5.8%</b> vs. 12 meses (6,425 t)</div></div>
+    <div class="kpi"><div class="l">Sell Out</div><div class="v">S/ 29.9 MM</div><div class="d"><b>+6.3%</b> vs. 12 meses (S/ 28.1 MM)</div></div>
+    <div class="kpi"><div class="l">Clientes con compra</div><div class="v">9,897</div><div class="d"><b>+6.6%</b> promedio mensual (9,286)</div></div>
+    <div class="kpi"><div class="l">Ticket por cliente</div><div class="v">S/ 252</div><div class="d">al mes · sin variación (supuesto)</div></div>
+  </div>
+  <ul class="mensajes">
+    <li><span class="num">1</span><span>El plan crece <strong>+4% a +8% por codis</strong>. Con precio y ticket constantes, el crecimiento en soles y en clientes con compra replica el del volumen.</span></li>
+    <li><span class="num">2</span><span>El Sell In sirve como base de la meta Sell Out en <strong>VALE'M, 365 y Andina</strong>. <strong>ROMA</strong> queda en revisión: su Sell Out cubre solo Ica y opera como nodo de Chincha y Ayacucho.</span></li>
+    <li><span class="num">3</span><span>El <strong>crecimiento natural</strong> de cada codis <strong>diverge del PB</strong>: 365 y ROMA crecen ~25%; VALE'M y Andina decrecen. En total llevaría el Sell Out a S/ 30.5 MM y 10,235 clientes al mes.</span></li>
+  </ul>
+
+  <!-- 2. Plan por codis -->
+  <h2>Plan 2027 por codis</h2>
+  <p class="bajada">Últimos 12 meses (dic-25 a nov-26) frente al plan 2027.</p>
+  <table>
+    <thead>
+      <tr><th></th><th class="grupo" colspan="3">Sell In (t)</th><th class="grupo sep" colspan="3">Sell Out (S/ MM)</th>
+          <th class="grupo sep" colspan="3">Clientes con compra / mes</th><th class="grupo sep">Ticket</th><th class="grupo sep">SI como base</th></tr>
+      <tr><th>Codis</th><th class="n">12m</th><th class="n">2027</th><th class="n">Var.</th>
+          <th class="n sep">12m</th><th class="n">2027</th><th class="n">Var.</th>
+          <th class="n sep">12m</th><th class="n">Meta</th><th class="n">Máx. hist.</th>
+          <th class="n sep">S/ por cliente</th><th class="sep">de la meta SO</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="nom">VALE'M</td><td class="n">1,497</td><td class="n">1,574</td><td class="n var">+5.2%</td>
+          <td class="n sep">8.20</td><td class="n">8.78</td><td class="n var">+7.2%</td>
+          <td class="n sep">3,787</td><td class="n">4,059</td><td class="n">4,573</td>
+          <td class="n sep">180</td><td class="sep"><span class="tag">Directo</span></td></tr>
+      <tr><td class="nom">ROMA</td><td class="n">1,917</td><td class="n">2,067</td><td class="n var">+7.8%</td>
+          <td class="n sep">5.47</td><td class="n">5.92</td><td class="n var">+8.2%</td>
+          <td class="n sep">2,113</td><td class="n alerta">2,286 ▲</td><td class="n">2,202</td>
+          <td class="n sep">216</td><td class="sep"><span class="tag a">En revisión</span></td></tr>
+      <tr><td class="nom">365</td><td class="n">2,031</td><td class="n">2,121</td><td class="n var">+4.4%</td>
+          <td class="n sep">8.41</td><td class="n">8.80</td><td class="n var">+4.7%</td>
+          <td class="n sep">2,398</td><td class="n">2,511</td><td class="n">2,836</td>
+          <td class="n sep">292</td><td class="sep"><span class="tag">Directo</span></td></tr>
+      <tr><td class="nom">Andina</td><td class="n">980</td><td class="n">1,037</td><td class="n var">+5.7%</td>
+          <td class="n sep">6.06</td><td class="n">6.39</td><td class="n var">+5.5%</td>
+          <td class="n sep">987</td><td class="n">1,041</td><td class="n">1,157</td>
+          <td class="n sep">511</td><td class="sep"><span class="tag">Directo</span></td></tr>
+      <tr class="total"><td>Total</td><td class="n">6,425</td><td class="n">6,798</td><td class="n var">+5.8%</td>
+          <td class="n sep">28.13</td><td class="n">29.89</td><td class="n var">+6.3%</td>
+          <td class="n sep">9,286</td><td class="n">9,897</td><td class="n"></td>
+          <td class="n sep">252</td><td class="sep"></td></tr>
+    </tbody>
+  </table>
+  <p class="nota">▲ Meta sobre el máximo histórico mensual en 9 de 12 meses. Ticket = venta Sell Out mensual por cliente con
+  compra; se mantiene en 2027 (alza de precios y variación de ticket en 0%, editables en la hoja Resumen del Excel).</p>
+
+  <!-- 3. Explorador -->
+  <h2>Proyección mensual</h2>
+  <p class="bajada">Elija la métrica, los codis y las categorías. Sin selección se muestra el total.</p>
+  <section class="panel" aria-label="Explorador de la proyección mensual">
+    <div class="metricas" id="f-metrica" role="group" aria-label="Métrica"></div>
+    <div class="fila-filtro"><span class="lbl">Codis</span><div class="chips" id="f-clientes"></div></div>
+    <div class="fila-filtro"><span class="lbl">Categorías</span><div class="chips" id="f-categorias"></div></div>
+    <div class="totales" id="totales"></div>
+    <div class="grafico" id="grafico"><div class="tip" id="tip" role="status"></div></div>
+    <details>
+      <summary>Ver datos del gráfico</summary>
+      <table class="mensual" id="tabla"></table>
+    </details>
+    <p class="nota" id="nota-metrica"></p>
+  </section>
+
+  <!-- 4. Cálculo -->
+  <h2>Cómo se construye el plan</h2>
+  <p class="bajada">Modelo por drivers: cada paso multiplica el anterior por un factor observable y editable en el Excel.</p>
+  <div class="cadena">
+    <div class="paso"><div class="o">Punto de partida</div><div class="r">Sell In 12m</div><div class="f">Por codis y categoría, dic-25 a nov-26</div></div>
+    <div class="flecha">›</div>
+    <div class="paso"><div class="o">× crecimiento PB</div><div class="r">Plan SI (t)</div><div class="f">Por zona y categoría; mensualizado con estacionalidad</div></div>
+    <div class="flecha">›</div>
+    <div class="paso"><div class="o">× factor SO/SI</div><div class="r">Plan SO (t)</div><div class="f">Relación real de los últimos 12 meses</div></div>
+    <div class="flecha">›</div>
+    <div class="paso"><div class="o">× precio por t</div><div class="r">Plan SO (S/)</div><div class="f">Precio Sell Out por categoría (Grow)</div></div>
+    <div class="flecha">›</div>
+    <div class="paso"><div class="o">÷ ticket por cliente</div><div class="r">Clientes con compra</div><div class="f">Por giro de negocio y mes</div></div>
+  </div>
+  <details class="detalle">
+    <summary>Supuestos y reglas</summary>
+    <ul>
+      <li><strong>Crecimiento:</strong> PB 2027 vs. SI 2026, canal Codist Minorista. Zona con menos de 20 t en la categoría: crecimiento de la oficina. Sin PB (Shampoo, Productos para Peinar): se mantiene.</li>
+      <li><strong>Estacionalidad:</strong> índice mensual por categoría de codis D4 nacional, 2025-2026.</li>
+      <li><strong>Portafolio:</strong> cada codis mantiene solo las categorías que compra hoy. Sin reasignación de volumen de bajas.</li>
+      <li><strong>Factor SO/SI:</strong> por categoría si tiene al menos 10 t; si no, el del codis.</li>
+      <li><strong>Clientes:</strong> soles de cada giro ÷ (12 × ticket mensual del giro), distribuido con la estacionalidad de clientes del codis. Giros agrupados en Bodega, Mercado, Mayorista, Minimarket y Otros.</li>
+      <li><strong>Fuentes:</strong> Sell In Data Lake (concilia con el PB: Lima −1%, Ica 0%, Trujillo +1%, Resto Centro +3%); Sell Out, clientes y ticket de Grow.</li>
+    </ul>
+  </details>
+
+  <!-- 5. SI vs SO -->
+  <h2>¿El Sell In sirve como base del Sell Out?</h2>
+  <p class="bajada">Sí en tres codis: el Sell Out sigue al Sell In con un desvío trimestral menor a 10%.</p>
+  <table>
+    <thead><tr><th>Codis</th><th class="n">Sell In 12m (t)</th><th class="n">Sell Out 12m (t)</th><th class="n">SO / SI</th><th class="n">Desvío trimestral</th><th>Uso para la meta Sell Out</th></tr></thead>
+    <tbody>
+      <tr><td class="nom">365</td><td class="n">2,031</td><td class="n">2,027</td><td class="n">1.00</td><td class="n">9%</td><td><span class="tag">Sell In directo</span></td></tr>
+      <tr><td class="nom">VALE'M</td><td class="n">1,497</td><td class="n">1,410</td><td class="n">0.94</td><td class="n">9%</td><td><span class="tag">Sell In directo</span></td></tr>
+      <tr><td class="nom">Andina</td><td class="n">980</td><td class="n">1,054</td><td class="n">1.08</td><td class="n">8%</td><td><span class="tag">Sell In directo</span></td></tr>
+      <tr><td class="nom">ROMA Ica</td><td class="n">1,917</td><td class="n">1,290</td><td class="n">0.67</td><td class="n">49%</td><td><span class="tag a">En revisión: nodo</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="caso">
+    <div class="mini">
+      <h3>ROMA Ica: Sell In (Data Lake) vs. Sell Out (Grow), t/mes</h3>
+      <div id="g-roma"></div>
+    </div>
+    <div>
+      <h3>Lectura</h3>
+      <ul>
+        <li>Desde abril, el Sell In sube a <strong>174 t/mes</strong> y el Sell Out se mantiene en <strong>107 t/mes</strong>: SO/SI pasa de 0.80 a 0.62.</li>
+        <li>Brecha acumulada de <strong>688 t</strong> desde oct-25; demasiado para ser inventario.</li>
+        <li>ROMA es <strong>nodo</strong> con sucursales en Chincha y Ayacucho: parte de lo que compra Ica se vende fuera de Ica.</li>
+        <li>Las promociones no explican la brecha: los meses con mayor desfase tienen menos compras con descuento.</li>
+      </ul>
+      <p class="nota">Siguiente paso: Sell Out de Grow de Chincha y Ayacucho para evaluar ROMA como nodo (3 códigos).</p>
+    </div>
+  </div>
+
+  <!-- 6. PB vs crecimiento natural -->
+  <h2>Plan PB frente al crecimiento natural de cada codis</h2>
+  <p class="bajada">Crecimiento natural: lo que pasaría si cada codis mantiene su tendencia del último año. El PB asigna crecimientos similares; la tendencia de los codis va en direcciones opuestas.</p>
+  <table>
+    <thead>
+      <tr><th></th><th class="grupo" colspan="3">Sell In (t)</th><th class="grupo sep" colspan="2">Sell Out (S/ MM)</th>
+          <th class="grupo sep" colspan="2">Clientes con compra / mes</th><th class="sep"></th></tr>
+      <tr><th>Codis</th><th class="n">Plan PB</th><th class="n">Natural</th><th class="n">Crec. natural</th>
+          <th class="n sep">Plan PB</th><th class="n">Natural</th>
+          <th class="n sep">Meta PB</th><th class="n">Natural</th><th class="sep">Lectura</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="nom">VALE'M</td><td class="n">1,574</td><td class="n">1,452</td><td class="n neg">−3.0%</td>
+          <td class="n sep">8.78</td><td class="n">8.08</td><td class="n sep">4,059</td><td class="n">3,735</td>
+          <td class="sep">El PB exige revertir su tendencia</td></tr>
+      <tr><td class="nom">ROMA</td><td class="n">2,067</td><td class="n">2,396</td><td class="n var">+24.9%</td>
+          <td class="n sep">5.92</td><td class="n">6.89</td><td class="n sep">2,286</td><td class="n">2,663</td>
+          <td class="sep">Tendencia de sus 4 códigos (incluye sucursales)</td></tr>
+      <tr><td class="nom">365</td><td class="n">2,121</td><td class="n">2,522</td><td class="n var">+24.2%</td>
+          <td class="n sep">8.80</td><td class="n">10.66</td><td class="n sep">2,511</td><td class="n">3,040</td>
+          <td class="sep">Meta PB holgada; brecha en Detergentes</td></tr>
+      <tr><td class="nom">Andina</td><td class="n">1,037</td><td class="n">929</td><td class="n neg">−5.3%</td>
+          <td class="n sep">6.39</td><td class="n">4.89</td><td class="n sep">1,041</td><td class="n">797</td>
+          <td class="sep">El PB exige revertir; cae en Aceites y Detergentes</td></tr>
+      <tr class="total"><td>Total</td><td class="n">6,798</td><td class="n">7,298</td><td class="n var">+13.6%</td>
+          <td class="n sep">29.89</td><td class="n">30.52</td><td class="n sep">9,897</td><td class="n">10,235</td><td class="sep"></td></tr>
+    </tbody>
+  </table>
+  <p class="nota">Crecimiento natural = variación interanual de los meses comparables, aplicada sobre la misma base de 12 meses;
+  soles y clientes con el mismo factor SO/SI, precio y ticket que el plan. En Andina cae más en soles que en toneladas
+  porque la caída se concentra en Detergentes y Aceites, de alto precio por tonelada. Andina solo tiene 4 meses comparables (ago-nov).
+  Excel: hojas Resumen y Categorias.</p>
+
+  <!-- 7. Decisiones -->
+  <h2>Decisiones pendientes</h2>
+  <ul class="decisiones">
+    <li><span class="t">Crecimiento</span><span>PB, crecimiento natural o un punto intermedio por codis, en especial 365 y Andina.</span></li>
+    <li><span class="t">ROMA</span><span>Planificar como nodo (Ica, Chincha y Ayacucho) una vez recibido el Sell Out de las sucursales; confirmar el código de Arequipa.</span></li>
+    <li><span class="t">Precio y ticket</span><span>Definir alza de precios y variación de ticket 2027 (hoy 0%). Un alza de precios eleva los soles, no la meta de clientes.</span></li>
+    <li><span class="t">Bajas</span><span>Definir si se reasigna volumen de bajas 2027 (Lima 965 t, Trujillo 245 t).</span></li>
+    <li><span class="t">Andina</span><span>Validar con Grow la caída de precio por t (−23%) y de ticket (−35%) en ago-nov.</span></li>
+  </ul>
+  <details class="detalle">
+    <summary>Acuerdos y señales por categoría a validar con Ventas</summary>
+    <ul>
+      <li><strong>Acuerdo:</strong> los cuatro codis conservan solo las categorías que compran hoy.</li>
+      <li><strong>Acuerdo:</strong> el PB no descuenta bajas; el plan usa el crecimiento porcentual de la zona, por lo que no se ve afectado.</li>
+      <li><strong>Crecimientos PB fuera de rango:</strong> Suavizantes ×2.3 en Resto Centro (Andina) y ×1.5 en Lima (VALE'M).</li>
+      <li><strong>VALE'M:</strong> Lavavajillas −58% en el segundo semestre; Pastas con compra en solo 5 de 12 meses.</li>
+      <li><strong>Andina:</strong> Lavavajillas +80% y Quitamanchas +46% en el segundo semestre; Suavizantes −71%.</li>
+      <li><strong>365:</strong> Insecticidas +51% y Limpiadores Especializados +52% en el segundo semestre.</li>
+      <li><strong>ROMA:</strong> Quitamanchas +62% en el segundo semestre.</li>
+    </ul>
+  </details>
+  <p class="nota" style="margin-top:24px">Detalle completo: plan_2027_codis_piloto.xlsx (Resumen, Mensual, Categorias, Clientes_Giro, SI_vs_SO).</p>
+</main>
+<script id="datos" type="application/json">{"meses":["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Set","Oct","Nov","Dic"],"clientes":[{"cod":"1000037081","nombre":"VALE'M"},{"cod":"1000018617","nombre":"ROMA"},{"cod":"1000035585","nombre":"365"},{"cod":"1000049405","nombre":"ANDINA"}],"filas":[{"c":"1000018617","k":"Acondicionador","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"i":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"sr":[394,246,363,345,177,129,57,130,34,22,0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,0,0,0,0,0,0,0,0]},{"c":"1000018617","k":"Cepillos","r":[0.048,0.027,0.03,0.062,0.066,0.058,0.044,0.05,0.007,0.056,0.078],"p":[0.046,0.048,0.05,0.049,0.051,0.051,0.047,0.051,0.053,0.052,0.05,0.049],"i":[0.052,0.054,0.057,0.056,0.059,0.058,0.054,0.058,0.06,0.059,0.057,0.056],"sr":[3537,2076,1368,2981,2186,2298,2431,1854,2242,2214,1737],"sp":[2660,2763,2887,2861,2979,2951,2743,2964,3068,3004,2911,2832],"sn":[3039,3156,3298,3268,3404,3372,3133,3386,3505,3432,3325,3235]},{"c":"1000018617","k":"Cuidado de Piso","r":[2.045,1.116,1.176,1.645,0.0,0.98,0.075,0.587,0.839,0.839,1.602],"p":[1.121,1.216,0.968,0.814,0.782,0.925,0.75,0.886,0.906,0.773,0.852,1.293],"i":[1.535,1.666,1.326,1.115,1.072,1.266,1.027,1.213,1.241,1.058,1.167,1.771],"sr":[12718,18067,14777,11494,8768,7294,6776,4217,9660,11518,7565],"sp":[11765,12768,10163,8550,8215,9707,7872,9301,9512,8114,8946,13576],"sn":[16115,17488,13920,11711,11251,13296,10783,12739,13029,11113,12253,18595]},{"c":"1000018617","k":"Cuidado del aire","r":[0.94,0.216,0.929,1.195,1.07,1.929,0.194,0.812,1.3,0.923,1.414],"p":[0.996,0.735,1.055,1.162,0.973,1.059,0.945,1.037,1.075,1.216,1.125,1.139],"i":[1.136,0.838,1.204,1.325,1.11,1.208,1.078,1.183,1.227,1.387,1.283,1.3],"sr":[9237,6644,6850,9082,5205,7993,5976,9453,8790,11315,7966],"sp":[8435,6224,8938,9840,8243,8967,8005,8784,9107,10298,9525,9651],"sn":[9622,7101,10197,11226,9403,10230,9132,10021,10390,11749,10867,11011]},{"c":"1000018617","k":"Detergentes","r":[67.539,111.153,82.124,88.065,124.703,83.96,100.497,87.647,109.778,104.579,119.978],"p":[96.502,100.053,106.455,102.504,115.751,109.104,106.368,110.987,118.408,115.336,112.927,109.328],"i":[108.373,112.361,119.55,115.113,129.989,122.525,119.453,124.639,132.974,129.524,126.819,122.776],"sr":[283819,255399,292708,272428,382523,234116,277758,296227,265020,316510,290225],"sp":[278950,289215,307720,296298,334590,315378,307469,320818,342272,333391,326428,316024],"sn":[313263,324791,345572,332745,375748,354172,345291,360282,384375,374402,366582,354898]},{"c":"1000018617","k":"Insecticidas","r":[0.565,0.246,1.906,2.742,1.651,0.857,0.367,1.845,0.534,0.617,2.459],"p":[1.45,1.3,1.901,1.534,0.79,0.858,0.773,0.669,0.832,1.689,1.605,2.156],"i":[1.38,1.237,1.809,1.459,0.751,0.817,0.736,0.637,0.792,1.608,1.527,2.052],"sr":[24937,21872,15721,12571,7836,9426,8278,9735,8119,14987,25755],"sp":[18175,16290,23820,19220,9895,10755,9688,8387,10431,21171,20116,27019],"sn":[17294,15500,22665,18288,9415,10234,9218,7980,9925,20145,19141,25709]},{"c":"1000018617","k":"Jabon Liquido","r":[0.446,0.093,0.876,1.332,0.793,0.455,0.426,0.416,0.891,0.832,0.793],"p":[0.832,1.011,1.094,0.765,0.621,0.531,0.536,0.663,0.636,0.66,0.58,0.554],"i":[0.993,1.206,1.305,0.913,0.741,0.633,0.64,0.791,0.759,0.787,0.692,0.66],"sr":[4233,2123,3890,5566,2690,3936,2370,2978,3695,5214,4154],"sp":[5541,6735,7283,5095,4138,3533,3571,4416,4238,4395,3863,3687],"sn":[6610,8033,8687,6077,4935,4214,4260,5267,5054,5242,4607,4397]},{"c":"1000018617","k":"Jabones de Lavar","r":[0.16,2.934,3.238,7.174,4.651,0.213,2.812,0.114,3.732,4.606,2.751],"p":[2.919,3.049,3.102,3.384,3.057,3.256,2.714,3.21,3.107,2.951,2.806,1.959],"i":[5.2,5.432,5.526,6.028,5.446,5.8,4.834,5.719,5.535,5.256,4.999,3.49],"sr":[13258,15457,20766,23581,14859,21901,10772,11053,16637,18196,13882],"sp":[15814,16521,16808,18334,16564,17640,14703,17393,16834,15986,15205,10615],"sn":[28172,29433,29943,32661,29509,31426,26193,30986,29989,28480,27088,18911]},{"c":"1000018617","k":"Lavavajillas","r":[13.705,1.231,4.926,13.876,4.864,5.668,8.52,9.692,10.95,4.903,11.736],"p":[7.691,8.214,7.666,7.989,8.545,8.369,7.044,8.354,7.644,7.936,7.973,8.027],"i":[10.162,10.852,10.128,10.555,11.289,11.058,9.306,11.038,10.099,10.486,10.534,10.605],"sr":[28238,25183,24554,21046,16605,20623,20237,19821,28131,22780,25961],"sp":[23211,24789,23135,24109,25787,25258,21257,25213,23069,23952,24061,24225],"sn":[30667,32752,30567,31854,34070,33372,28085,33312,30479,31645,31790,32006]},{"c":"1000018617","k":"Lavavajillas JW","r":[0.0,2.04,0.0,0.01,0.0,0.0,0.0,0.0,0.0,0.255,0.051],"p":[0.209,0.217,0.227,0.225,0.234,0.232,0.216,0.233,0.241,0.236,0.229,0.223],"i":[0.228,0.236,0.247,0.245,0.255,0.253,0.235,0.254,0.262,0.257,0.249,0.242],"sr":[0,0,1541,1134,872,692,456,407,818,339,925],"sp":[823,855,894,886,922,914,849,917,950,930,901,877],"sn":[896,931,972,964,1003,994,924,998,1033,1012,980,954]},{"c":"1000018617","k":"Lejias","r":[25.042,5.433,25.953,28.826,21.589,34.433,9.931,29.627,20.761,20.181,34.328],"p":[23.374,22.255,22.365,23.389,20.925,20.613,19.65,22.874,21.674,20.463,23.348,23.0],"i":[27.113,25.814,25.942,27.129,24.272,23.91,22.793,26.533,25.141,23.735,27.082,26.679],"sr":[30781,24426,28844,25933,19819,23185,19217,20696,19706,27813,29491],"sp":[26084,24835,24958,26100,23351,23002,21928,25526,24187,22835,26055,25667],"sn":[30256,28807,28950,30274,27085,26681,25435,29608,28055,26487,30222,29772]},{"c":"1000018617","k":"Limpiadores Especializados","r":[0.771,0.365,0.865,1.262,1.112,1.092,1.036,0.444,1.119,0.685,0.619],"p":[0.876,0.775,0.694,0.715,0.694,0.68,0.646,0.809,0.68,0.667,0.766,0.802],"i":[1.217,1.077,0.964,0.993,0.964,0.944,0.897,1.123,0.944,0.926,1.064,1.114],"sr":[5230,2884,4812,3041,3988,4213,3850,4128,5664,4072,3865],"sp":[5606,4962,4443,4574,4440,4350,4132,5175,4349,4267,4904,5132],"sn":[7786,6891,6170,6352,6167,6041,5739,7187,6040,5926,6811,7128]},{"c":"1000018617","k":"Limpiadores Heavy Duty","r":[4.055,2.048,3.388,4.884,5.671,4.888,1.072,3.321,8.789,7.498,3.803],"p":[3.574,3.225,3.076,3.604,3.239,4.274,3.523,4.557,4.195,3.672,3.563,3.72],"i":[5.262,4.749,4.529,5.307,4.769,6.294,5.187,6.71,6.177,5.406,5.246,5.477],"sr":[9202,7861,6788,7372,8867,9287,4646,4740,10096,8755,8671],"sp":[6635,5988,5710,6691,6013,7935,6540,8459,7788,6816,6614,6905],"sn":[9769,8817,8408,9852,8854,11684,9630,12456,11467,10037,9738,10167]},{"c":"1000018617","k":"Limpiadores Light Duty","r":[11.965,2.637,14.218,24.997,18.035,10.221,16.54,6.475,18.094,18.247,13.78],"p":[14.972,14.577,14.1,15.6,12.96,13.912,13.757,14.205,12.749,13.914,13.381,14.543],"i":[18.146,17.668,17.09,18.908,15.708,16.862,16.674,17.217,15.452,16.864,16.219,17.627],"sr":[22430,21414,23852,19449,20628,23542,19140,19413,25722,29411,27789],"sp":[25388,24719,23911,26454,21977,23591,23328,24088,21619,23595,22692,24662],"sn":[30772,29961,28982,32064,26637,28594,28275,29196,26204,28598,27504,29891]},{"c":"1000018617","k":"Pasta Dental","r":[0.723,0.521,0.733,1.2,1.337,1.392,0.115,0.93,0.578,0.765,1.256],"p":[0.802,0.806,0.807,0.829,0.86,0.823,0.7,0.851,0.901,0.895,0.82,0.648],"i":[0.998,1.003,1.004,1.031,1.069,1.024,0.871,1.059,1.122,1.114,1.02,0.806],"sr":[25932,13661,18209,20910,8041,13053,13943,9173,14672,15141,16671],"sp":[13188,13252,13263,13618,14127,13523,11511,13985,14816,14713,13472,10650],"sn":[16407,16487,16500,16942,17575,16823,14320,17398,18433,18304,16761,13249]},{"c":"1000018617","k":"Productos para Peinar","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"i":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"sr":[50,60,30,0,0,0,0,0,0,0,0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,0,0,0,0,0,0,0,0]},{"c":"1000018617","k":"Quitamanchas","r":[5.673,0.342,5.108,5.987,6.831,14.605,0.525,8.927,2.016,10.959,5.098],"p":[6.898,5.324,5.757,6.278,6.374,6.64,6.622,7.461,5.854,7.203,6.196,5.531],"i":[6.903,5.328,5.761,6.283,6.379,6.645,6.627,7.467,5.859,7.209,6.2,5.535],"sr":[20086,9252,16932,16826,9393,17147,15329,15674,18163,21217,21053],"sp":[20034,15462,16719,18233,18511,19283,19232,21669,17002,20920,17994,16062],"sn":[20049,15474,16732,18247,18525,19298,19247,21686,17015,20936,18007,16074]},{"c":"1000018617","k":"Shampoo","r":[0.236,0.02,0.165,0.169,0.153,0.151,0.047,0.0,0.0,0.0,0.0],"p":[0.13,0.142,0.113,0.115,0.113,0.103,0.09,0.042,0.043,0.046,0.039,0.077],"i":[0.164,0.178,0.142,0.145,0.142,0.13,0.113,0.052,0.054,0.058,0.049,0.097],"sr":[5557,1288,2872,2893,2104,1638,1485,381,296,231,56],"sp":[1788,1947,1550,1582,1546,1414,1237,573,594,633,530,1064],"sn":[2248,2448,1948,1989,1944,1778,1555,721,747,796,667,1337]},{"c":"1000018617","k":"Suavizantes","r":[0.446,0.463,0.144,0.275,0.22,0.266,0.28,0.32,0.586,0.815,0.733],"p":[0.633,0.721,0.574,0.585,0.675,0.665,0.707,0.717,0.828,0.759,0.745,0.771],"i":[0.467,0.532,0.424,0.432,0.498,0.491,0.522,0.529,0.61,0.56,0.549,0.569],"sr":[1233,926,1076,757,813,758,541,539,566,826,704],"sp":[2333,2659,2117,2157,2488,2451,2606,2643,3051,2797,2745,2841],"sn":[1720,1961,1561,1590,1835,1808,1922,1949,2250,2063,2025,2095]},{"c":"1000018617","k":"Tratamientos","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"i":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"sr":[0,0,0,0,9,0,10,0,10,0,0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,0,0,0,0,0,0,0,0]},{"c":"1000035585","k":"Acondicionador","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"i":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"sr":[397,1027,1889,948,682,3593,885,288,584,383,337],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,0,0,0,0,0,0,0,0]},{"c":"1000035585","k":"Auxiliares de Limpieza","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"i":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"sr":[47,0,0,0,0,0,0,0,0,0,0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,0,0,0,0,0,0,0,0]},{"c":"1000035585","k":"Cepillos","r":[0.02,0.027,0.012,0.026,0.013,0.027,0.019,0.029,0.02,0.019,0.013],"p":[0.019,0.02,0.021,0.02,0.021,0.021,0.02,0.021,0.022,0.021,0.021,0.02],"i":[0.021,0.022,0.023,0.023,0.024,0.024,0.022,0.024,0.025,0.024,0.023,0.023],"sr":[1820,1704,2120,972,1081,2214,2310,1923,1935,1201,2318],"sp":[1686,1751,1830,1814,1889,1871,1739,1879,1945,1904,1845,1795],"sn":[1883,1956,2044,2025,2109,2089,1942,2098,2172,2127,2060,2004]},{"c":"1000035585","k":"Cuidado de Piso","r":[3.621,2.398,3.345,1.931,2.724,2.697,0.744,1.186,2.77,3.57,1.475],"p":[2.624,2.848,2.267,1.907,1.832,2.165,1.756,2.074,2.121,1.81,1.995,3.028],"i":[3.534,3.835,3.052,2.568,2.467,2.916,2.364,2.794,2.857,2.437,2.687,4.078],"sr":[31562,37075,36970,27673,25101,26333,14959,23333,28264,22975,28061],"sp":[30915,33549,26705,22468,21585,25507,20686,24440,24995,21320,23506,35674],"sn":[41633,45181,35964,30257,29069,34350,27857,32913,33660,28712,31655,48042]},{"c":"1000035585","k":"Cuidado del aire","r":[0.818,1.436,0.887,1.153,0.721,1.164,1.109,2.301,0.551,1.329,1.358],"p":[1.166,0.86,1.235,1.36,1.139,1.24,1.106,1.214,1.259,1.423,1.317,1.334],"i":[1.3,0.96,1.378,1.517,1.271,1.382,1.234,1.354,1.404,1.588,1.468,1.488],"sr":[17739,24730,17069,17035,11360,19943,19635,21035,27779,30870,32941],"sp":[22526,16624,23871,26280,22013,23949,21379,23459,24323,27504,25440,25776],"sn":[25123,18540,26623,29310,24551,26710,23843,26163,27127,30674,28372,28747]},{"c":"1000035585","k":"Detergentes","r":[76.195,35.809,43.096,78.559,74.248,55.308,66.494,69.157,80.424,79.325,53.025],"p":[60.564,62.792,66.81,64.33,72.644,68.472,66.755,69.654,74.312,72.383,70.872,68.613],"i":[82.036,85.055,90.497,87.138,98.399,92.749,90.423,94.349,100.658,98.046,95.999,92.939],"sr":[247705,227535,211536,229481,314070,244820,194861,279213,334135,272802,250232],"sp":[248565,257712,274201,264023,298145,281025,273978,285873,304990,297077,290872,281601],"sn":[336692,349082,371417,357631,403850,380660,371115,387227,413122,402403,393999,381441]},{"c":"1000035585","k":"Enjuague Bucal","r":[0.0,0.048,0.045,0.0,0.094,0.123,0.016,0.105,0.064,0.032,0.0],"p":[0.051,0.053,0.056,0.055,0.058,0.057,0.053,0.057,0.059,0.058,0.056,0.055],"i":[0.056,0.058,0.06,0.06,0.062,0.062,0.057,0.062,0.064,0.063,0.061,0.059],"sr":[648,492,710,276,177,1069,1149,546,695,452,344],"sp":[694,721,753,747,777,770,716,773,800,784,759,739],"sn":[751,780,815,808,841,833,774,837,866,848,822,799]},{"c":"1000035585","k":"Insecticidas","r":[1.119,3.211,2.073,1.115,1.219,2.169,0.897,1.965,2.026,4.453,6.851],"p":[3.102,2.78,4.066,3.28,1.689,1.836,1.654,1.431,1.78,3.614,3.434,4.612],"i":[3.497,3.134,4.583,3.698,1.904,2.069,1.864,1.614,2.007,4.073,3.87,5.198],"sr":[78827,46969,46416,33852,27759,36909,27397,46285,43885,93579,139216],"sp":[67420,60425,88356,71294,36704,39896,35936,31109,38692,78533,74619,100226],"sn":[75995,68110,99594,80361,41372,44970,40506,35066,43613,88521,84110,112973]},{"c":"1000035585","k":"Jabon Liquido","r":[3.99,4.25,5.089,3.348,3.073,3.609,2.228,4.462,3.403,4.015,1.432],"p":[4.138,5.029,5.439,3.805,3.09,2.638,2.667,3.298,3.165,3.282,2.885,2.753],"i":[4.956,6.023,6.513,4.556,3.7,3.159,3.194,3.949,3.79,3.93,3.455,3.297],"sr":[29516,43457,40271,25731,21276,30502,24351,21734,23976,28895,29943],"sp":[35397,43020,46523,32543,26430,22565,22813,28208,27068,28074,24675,23550],"sn":[42388,51517,55712,38972,31650,27022,27319,33780,32415,33620,29548,28202]},{"c":"1000035585","k":"Lavavajillas","r":[17.484,13.146,15.22,18.546,16.604,24.274,18.052,21.759,13.857,20.691,7.992],"p":[16.666,17.799,16.612,17.311,18.516,18.136,15.263,18.104,16.564,17.198,17.276,17.394],"i":[17.565,18.759,17.508,18.245,19.514,19.114,16.086,19.08,17.457,18.125,18.208,18.332],"sr":[97131,85091,78249,82592,76713,86725,94465,96723,81633,90913,86594],"sp":[86230,92091,85948,89567,95800,93834,78970,93667,85701,88981,89387,89995],"sn":[90881,97059,90584,94398,100967,98896,83230,98719,90323,93780,94209,94850]},{"c":"1000035585","k":"Lavavajillas JW","r":[0.0,0.0,0.0,0.0,6.429,0.918,0.93,9.06,0.42,0.013,1.814],"p":[1.59,1.651,1.726,1.71,1.781,1.764,1.639,1.771,1.834,1.795,1.74,1.692],"i":[1.849,1.921,2.007,1.989,2.071,2.052,1.907,2.061,2.133,2.089,2.024,1.969],"sr":[0,0,0,0,2272,13061,18561,18626,7600,19654,7695],"sp":[7101,7375,7707,7637,7953,7878,7321,7911,8189,8019,7769,7558],"sn":[8260,8579,8965,8884,9251,9164,8516,9203,9526,9328,9037,8792]},{"c":"1000035585","k":"Lejias","r":[24.78,55.086,35.934,50.1,35.288,55.103,38.331,30.006,31.473,25.453,53.293],"p":[44.526,42.393,42.604,44.553,39.86,39.265,37.432,43.573,41.288,38.979,44.476,43.814],"i":[45.752,43.561,43.777,45.781,40.958,40.347,38.463,44.774,42.425,40.053,45.701,45.02],"sr":[77105,82960,69199,73524,60847,74642,55351,63790,61693,72197,68154],"sp":[75256,71653,72008,75303,67371,66366,63266,73647,69784,65882,75172,74053],"sn":[77330,73627,73992,77378,69227,68194,65009,75675,71706,67697,77243,76093]},{"c":"1000035585","k":"Limpiadores Especializados","r":[1.732,2.859,0.999,1.762,0.603,3.12,1.241,2.789,1.117,2.054,2.576],"p":[1.93,1.708,1.53,1.575,1.529,1.498,1.423,1.782,1.497,1.469,1.688,1.767],"i":[2.618,2.318,2.075,2.136,2.074,2.032,1.93,2.417,2.031,1.993,2.291,2.397],"sr":[17904,18315,16396,16309,11142,20946,18155,18406,22590,18562,18017],"sp":[19440,17206,15406,15860,15397,15084,14328,17944,15081,14795,17005,17797],"sn":[26373,23343,20901,21516,20889,20464,19439,24344,20460,20072,23070,24144]},{"c":"1000035585","k":"Limpiadores Heavy Duty","r":[8.848,10.151,8.376,7.12,13.05,8.086,8.945,9.914,6.919,12.438,14.616],"p":[7.844,7.079,6.751,7.91,7.109,9.381,7.732,10.001,9.207,8.059,7.819,8.163],"i":[12.387,11.179,10.661,12.492,11.226,14.815,12.21,15.793,14.54,12.726,12.347,12.892],"sr":[28814,29821,22271,27427,23277,27105,23916,26841,29480,31024,35131],"sp":[22667,20456,19509,22858,20542,27109,22344,28900,26606,23287,22594,23590],"sn":[35795,32304,30808,36097,32439,42810,35285,45638,42015,36774,35680,37253]},{"c":"1000035585","k":"Limpiadores Light Duty","r":[8.856,16.859,19.224,17.064,16.74,19.656,16.092,15.984,6.48,15.12,16.74],"p":[17.765,17.296,16.731,18.511,15.377,16.507,16.323,16.855,15.128,16.51,15.878,17.256],"i":[17.38,16.922,16.369,18.11,15.045,16.15,15.97,16.49,14.8,16.152,15.534,16.883],"sr":[40234,37248,33470,32048,26327,41486,37602,32128,29746,36712,41466],"sp":[39967,38913,37642,41645,34596,37138,36724,37921,34034,37144,35722,38823],"sn":[39102,38071,36826,40744,33847,36334,35929,37100,33297,36339,34949,37983]},{"c":"1000035585","k":"Pasta Dental","r":[0.874,0.517,0.871,0.964,1.38,0.836,0.21,0.612,0.904,1.627,0.64],"p":[0.872,0.877,0.877,0.901,0.934,0.894,0.761,0.925,0.98,0.973,0.891,0.704],"i":[1.015,1.02,1.021,1.049,1.088,1.041,0.886,1.077,1.141,1.133,1.037,0.82],"sr":[21262,21853,19627,27927,14847,15995,14307,18337,16804,15144,18447],"sp":[19405,19499,19515,20038,20787,19897,16937,20577,21800,21648,19823,15670],"sn":[22589,22699,22718,23326,24198,23162,19716,23953,25378,25201,23076,18241]},{"c":"1000035585","k":"Quitamanchas","r":[7.964,7.374,7.135,8.011,10.24,12.768,12.579,6.438,4.908,11.64,3.739],"p":[10.329,7.972,8.62,9.401,9.544,9.942,9.916,11.173,8.766,10.786,9.278,8.281],"i":[10.269,7.926,8.57,9.346,9.489,9.885,9.859,11.108,8.715,10.724,9.224,8.233],"sr":[38230,27998,31950,32567,28640,33616,30382,33483,28547,35068,36356],"sp":[40013,30882,33393,36417,36971,38514,38412,43279,33958,41783,35938,32080],"sn":[39780,30702,33199,36205,36756,38290,38189,43028,33761,41540,35730,31894]},{"c":"1000035585","k":"Shampoo","r":[0.072,0.175,0.128,0.2,0.366,0.312,0.267,0.0,0.0,0.0,0.0],"p":[0.221,0.241,0.192,0.196,0.191,0.175,0.153,0.071,0.073,0.078,0.066,0.132],"i":[0.272,0.296,0.236,0.241,0.235,0.215,0.188,0.087,0.09,0.096,0.081,0.162],"sr":[4750,7653,5224,4896,2568,8979,4732,4115,2309,864,531],"sp":[4789,5215,4151,4238,4142,3789,3314,1536,1591,1695,1421,2849],"sn":[5887,6410,5103,5209,5091,4657,4074,1887,1956,2084,1746,3502]},{"c":"1000035585","k":"Suavizantes","r":[0.468,0.826,0.938,0.12,0.888,0.648,0.936,1.071,1.476,0.653,0.393],"p":[0.898,1.023,0.814,0.83,0.957,0.943,1.003,1.017,1.174,1.076,1.056,1.093],"i":[0.83,0.946,0.753,0.768,0.886,0.873,0.928,0.941,1.086,0.996,0.977,1.011],"sr":[4715,4792,4474,4621,4105,3784,4626,5720,6413,5868,3822],"sp":[5865,6685,5322,5423,6255,6164,6554,6647,7671,7033,6903,7144],"sn":[5425,6184,4923,5016,5786,5701,6062,6148,7096,6506,6385,6608]},{"c":"1000037081","k":"Aceites","r":[2.153,4.823,0.989,5.68,0.646,4.394,0.824,3.364,3.911,2.472,2.323],"p":[2.822,3.079,3.302,2.626,2.759,3.344,2.696,2.952,3.326,2.897,2.997,2.414],"i":[2.365,2.58,2.767,2.201,2.312,2.802,2.259,2.473,2.787,2.428,2.512,2.023],"sr":[15479,23084,36063,16289,20899,27711,17179,29338,19478,17296,14624],"sp":[20753,22644,24281,19315,20291,24594,19828,21707,24462,21308,22042,17754],"sn":[17391,18976,20347,16186,17004,20610,16616,18191,20499,17856,18471,14878]},{"c":"1000037081","k":"Acondicionador","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"i":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"sr":[309,260,394,488,140,140,112,375,114,125,114],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,0,0,0,0,0,0,0,0]},{"c":"1000037081","k":"Ayudas Culinarias","r":[0.0,0.0,0.0,0.0,0.086,0.043,0.0,0.0,0.011,0.011,0.032],"p":[0.014,0.015,0.015,0.015,0.016,0.016,0.015,0.016,0.016,0.016,0.016,0.015],"i":[0.014,0.014,0.015,0.015,0.015,0.015,0.014,0.015,0.016,0.015,0.015,0.015],"sr":[0,0,0,0,41,363,228,292,133,435,239],"sp":[161,167,174,173,180,178,166,179,185,181,176,171],"sn":[154,160,167,166,173,171,159,172,178,174,169,164]},{"c":"1000037081","k":"Cepillos","r":[0.052,0.029,0.013,0.038,0.03,0.0,0.018,0.043,0.018,0.021,0.004],"p":[0.025,0.026,0.027,0.027,0.028,0.028,0.026,0.028,0.029,0.028,0.027,0.027],"i":[0.022,0.023,0.024,0.024,0.025,0.024,0.023,0.024,0.025,0.025,0.024,0.023],"sr":[2931,1744,2787,2388,2156,1759,1504,2658,2172,2035,1165],"sp":[2208,2293,2396,2375,2473,2450,2276,2460,2546,2493,2416,2350],"sn":[1933,2008,2098,2079,2165,2145,1993,2154,2230,2183,2115,2058]},{"c":"1000037081","k":"Cereales","r":[0.526,0.484,0.396,0.799,0.335,0.373,0.28,0.46,0.578,0.378,0.317],"p":[0.378,0.392,0.518,0.505,0.436,0.449,0.404,0.426,0.402,0.335,0.322,0.367],"i":[0.387,0.403,0.531,0.518,0.447,0.461,0.414,0.437,0.413,0.344,0.33,0.377],"sr":[8557,5573,8973,8452,9224,8936,6983,9453,7678,7582,6793],"sp":[7323,7609,10042,9784,8446,8706,7826,8264,7802,6503,6245,7125],"sn":[7512,7806,10301,10037,8665,8931,8028,8477,8003,6671,6407,7309]},{"c":"1000037081","k":"Cuidado de Piso","r":[0.573,0.819,0.399,0.386,0.961,0.265,0.187,0.301,0.49,0.398,0.815],"p":[0.589,0.639,0.509,0.428,0.411,0.486,0.394,0.465,0.476,0.406,0.448,0.679],"i":[0.618,0.671,0.534,0.449,0.432,0.51,0.414,0.489,0.5,0.426,0.47,0.713],"sr":[5628,6953,10353,6212,5451,6854,4607,10190,5386,5934,4726],"sp":[7667,8320,6623,5572,5353,6326,5130,6061,6199,5287,5829,8847],"sn":[8050,8735,6953,5850,5620,6641,5386,6364,6508,5551,6120,9289]},{"c":"1000037081","k":"Cuidado del aire","r":[1.603,1.672,1.45,1.288,1.1,2.204,0.591,1.455,1.842,2.047,1.367],"p":[1.594,1.176,1.689,1.859,1.557,1.694,1.513,1.66,1.721,1.946,1.8,1.824],"i":[1.394,1.029,1.477,1.626,1.362,1.482,1.323,1.451,1.505,1.702,1.574,1.595],"sr":[30671,25761,31796,25518,24311,24325,27581,33852,24899,30251,29908],"sp":[30630,22604,32458,35734,29932,32565,29069,31897,33073,37398,34591,35048],"sn":[26786,19767,28385,31250,26176,28478,25422,27895,28923,32705,30250,30650]},{"c":"1000037081","k":"Detergentes","r":[58.547,55.521,52.494,49.279,56.359,56.553,24.349,38.717,48.17,40.797,32.601],"p":[43.249,44.841,47.71,45.939,51.876,48.897,47.671,49.741,53.067,51.69,50.61,48.997],"i":[40.672,42.169,44.867,43.202,48.785,45.984,44.83,46.777,49.905,48.61,47.595,46.078],"sr":[308841,312741,319607,214061,206347,221482,201768,256110,208394,251344,244627],"sp":[228338,236741,251888,242538,273883,258157,251683,262610,280171,272902,267202,258686],"sn":[214733,222634,236879,228087,257564,242774,236686,246962,263477,256641,251281,243272]},{"c":"1000037081","k":"Enjuague Bucal","r":[0.089,0.046,0.031,0.0,0.037,0.073,0.049,0.019,0.043,0.031,0.025],"p":[0.042,0.044,0.046,0.046,0.048,0.047,0.044,0.047,0.049,0.048,0.046,0.045],"i":[0.036,0.037,0.039,0.039,0.04,0.04,0.037,0.04,0.042,0.041,0.039,0.038],"sr":[562,446,485,249,443,521,514,600,352,405,153],"sp":[797,828,865,858,893,885,822,888,920,900,872,849],"sn":[676,702,734,727,757,750,697,754,780,764,740,720]},{"c":"1000037081","k":"Galletas","r":[0.997,0.498,0.889,1.141,1.214,0.37,0.74,0.586,1.113,0.743,0.581],"p":[0.806,0.872,0.925,1.104,1.035,1.155,1.102,1.127,1.099,1.07,0.896,0.946],"i":[0.61,0.661,0.7,0.836,0.784,0.875,0.834,0.853,0.832,0.811,0.678,0.716],"sr":[9985,7860,10978,12843,11840,13997,11056,11946,11651,12432,8938],"sp":[12008,12998,13781,16448,15418,17214,16416,16791,16373,15948,13343,14089],"sn":[9095,9844,10437,12457,11677,13037,12433,12717,12400,12078,10106,10671]},{"c":"1000037081","k":"Harinas","r":[0.966,0.921,1.692,0.768,1.219,1.926,0.324,1.692,0.96,0.324,1.404],"p":[0.917,0.961,1.408,0.908,1.458,1.304,1.093,1.193,1.295,0.999,1.056,0.885],"i":[0.875,0.917,1.344,0.866,1.391,1.244,1.043,1.138,1.235,0.953,1.008,0.844],"sr":[3681,3769,5549,5398,5198,5217,3870,4819,4045,4499,3471],"sp":[3714,3892,5704,3677,5905,5283,4428,4833,5245,4047,4280,3584],"sn":[3544,3714,5443,3509,5635,5041,4225,4612,5005,3861,4084,3420]},{"c":"1000037081","k":"Insecticidas","r":[1.934,2.192,1.748,0.872,0.967,0.936,0.647,1.205,1.044,2.273,3.113],"p":[1.84,1.649,2.411,1.945,1.002,1.089,0.981,0.849,1.056,2.143,2.036,2.735],"i":[1.626,1.457,2.131,1.719,0.885,0.962,0.867,0.75,0.933,1.894,1.8,2.417],"sr":[36938,40783,53367,22932,21518,15301,18511,30124,21428,34979,60473],"sp":[38549,34549,50520,40764,20986,22811,20547,17787,22123,44903,42665,57306],"sn":[34071,30536,44652,36029,18549,20162,18161,15721,19554,39687,37710,50650]},{"c":"1000037081","k":"Jabon Liquido","r":[3.831,3.023,2.863,2.646,2.255,3.119,0.862,3.102,2.756,5.095,2.198],"p":[3.532,4.293,4.643,3.248,2.638,2.252,2.277,2.815,2.701,2.802,2.462,2.35],"i":[4.191,5.093,5.508,3.853,3.129,2.672,2.701,3.34,3.205,3.324,2.921,2.788],"sr":[19284,17758,25543,26606,16491,17089,19281,18079,19154,18290,21042],"sp":[24952,30326,32795,22941,18631,15907,16081,19885,19081,19790,17394,16601],"sn":[29603,35978,38908,27217,22104,18872,19079,23591,22638,23479,20636,19696]},{"c":"1000037081","k":"Jabones de Lavar","r":[2.492,2.947,2.159,2.858,2.373,3.692,0.552,2.385,4.48,1.094,2.016],"p":[2.477,2.588,2.633,2.872,2.595,2.763,2.303,2.725,2.637,2.504,2.382,1.663],"i":[2.3,2.402,2.444,2.666,2.409,2.565,2.138,2.529,2.448,2.325,2.211,1.544],"sr":[20409,19635,26712,18702,19639,22036,12900,19218,22006,22308,20459],"sp":[21162,22109,22492,24534,22167,23606,19676,23276,22527,21393,20348,14205],"sn":[19645,20524,20880,22775,20578,21914,18265,21607,20912,19859,18889,13187]},{"c":"1000037081","k":"Lavavajillas","r":[14.119,20.271,11.501,12.824,39.399,4.402,1.324,9.758,11.321,8.053,12.221],"p":[13.18,14.076,13.137,13.69,14.643,14.342,12.07,14.317,13.099,13.6,13.662,13.755],"i":[14.415,15.395,14.368,14.973,16.015,15.686,13.201,15.658,14.327,14.875,14.943,15.044],"sr":[65900,62102,83845,57267,61372,81391,53530,84578,49722,58326,61680],"sp":[65721,70189,65506,68264,73015,71517,60188,71389,65318,67818,68127,68591],"sn":[71880,76766,71645,74662,79857,78219,65828,78080,71439,74173,74512,75019]},{"c":"1000037081","k":"Lavavajillas JW","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.144],"p":[0.013,0.013,0.014,0.014,0.014,0.014,0.013,0.014,0.015,0.014,0.014,0.014],"i":[0.011,0.011,0.012,0.011,0.012,0.012,0.011,0.012,0.012,0.012,0.012,0.011],"sr":[0,0,0,0,0,0,0,0,0,0,94],"sp":[96,100,105,104,108,107,99,107,111,109,105,103],"sn":[80,84,87,87,90,89,83,90,93,91,88,86]},{"c":"1000037081","k":"Lejias","r":[19.808,17.901,20.235,23.529,10.899,14.356,2.15,25.741,4.157,11.368,33.476],"p":[17.805,16.953,17.037,17.816,15.94,15.702,14.969,17.425,16.511,15.588,17.786,17.521],"i":[15.613,14.866,14.939,15.623,13.977,13.769,13.126,15.279,14.478,13.669,15.596,15.364],"sr":[30003,30642,31119,24085,23625,25809,16463,24820,20757,24008,21300],"sp":[26704,25425,25551,26721,23906,23549,22450,26133,24762,23378,26674,26277],"sn":[23417,22295,22406,23431,20963,20650,19686,22916,21714,20500,23390,23042]},{"c":"1000037081","k":"Limpiadores Especializados","r":[2.307,2.525,2.42,1.693,3.103,3.101,0.484,2.482,2.614,2.704,2.918],"p":[2.657,2.351,2.105,2.167,2.104,2.061,1.958,2.452,2.061,2.022,2.324,2.432],"i":[2.972,2.63,2.355,2.424,2.354,2.306,2.19,2.743,2.305,2.262,2.6,2.721],"sr":[25176,20681,29506,22108,20352,22386,17626,23215,20776,21871,19716],"sp":[24738,21896,19605,20183,19594,19195,18234,22835,19192,18828,21640,22648],"sn":[27672,24492,21930,22576,21918,21472,20396,25543,21468,21060,24207,25334]},{"c":"1000037081","k":"Limpiadores Heavy Duty","r":[2.861,2.368,2.306,3.469,1.345,2.595,2.424,2.419,2.316,3.348,2.002],"p":[2.128,1.921,1.832,2.146,1.929,2.545,2.098,2.714,2.498,2.187,2.121,2.215],"i":[2.629,2.372,2.262,2.651,2.382,3.144,2.591,3.352,3.085,2.701,2.62,2.736],"sr":[10780,9168,11190,8296,8172,9574,9352,10976,10522,8974,7267],"sp":[8016,7234,6899,8084,7264,9587,7902,10220,9409,8235,7990,8342],"sn":[9901,8935,8521,9984,8972,11841,9759,12623,11621,10171,9869,10304]},{"c":"1000037081","k":"Limpiadores Light Duty","r":[13.716,8.645,21.319,9.882,8.699,11.453,8.78,17.42,8.867,12.415,12.944],"p":[13.717,13.356,12.919,14.293,11.874,12.746,12.604,13.015,11.681,12.748,12.26,13.325],"i":[11.821,11.509,11.133,12.317,10.232,10.984,10.862,11.216,10.066,10.986,10.565,11.483],"sr":[27978,25357,22779,19517,21006,22880,22455,30660,20654,26004,32358],"sp":[27760,27028,26145,28926,24029,25795,25507,26338,23639,25799,24811,26965],"sn":[23922,23291,22530,24927,20707,22229,21981,22697,20371,22232,21381,23237]},{"c":"1000037081","k":"Pasta Dental","r":[1.642,0.941,0.823,0.809,0.814,1.439,1.007,1.429,0.754,1.233,1.054],"p":[1.071,1.077,1.078,1.106,1.148,1.099,0.935,1.136,1.204,1.195,1.095,0.865],"i":[1.022,1.027,1.028,1.055,1.095,1.048,0.892,1.084,1.148,1.14,1.044,0.825],"sr":[26677,27284,28975,18072,11569,23368,20825,34410,17910,20432,18046],"sp":[23012,23124,23143,23763,24651,23596,20085,24402,25853,25673,23508,18583],"sn":[21945,22052,22070,22661,23508,22503,19154,23271,24655,24483,22419,17722]},{"c":"1000037081","k":"Pastas","r":[3.0,1.75,6.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.55],"p":[0.978,1.242,1.327,1.464,1.598,1.553,1.365,1.229,1.347,1.301,1.238,1.37],"i":[0.293,0.372,0.397,0.438,0.478,0.465,0.409,0.368,0.403,0.389,0.371,0.41],"sr":[7461,7481,11042,8186,7922,3613,1850,1231,28,0,3164],"sp":[3544,4501,4810,5308,5791,5627,4947,4454,4881,4715,4487,4964],"sn":[1061,1347,1440,1589,1734,1685,1481,1333,1461,1411,1343,1486]},{"c":"1000037081","k":"Postres","r":[0.0,0.0,0.0,0.0,0.206,0.101,0.042,0.057,0.059,0.076,0.05],"p":[0.285,0.212,0.203,0.277,0.201,0.268,0.246,0.209,0.188,0.216,0.301,0.251],"i":[0.057,0.042,0.041,0.055,0.04,0.054,0.049,0.042,0.038,0.043,0.06,0.05],"sr":[0,0,0,0,784,1431,774,1235,1037,1132,788],"sp":[4929,3669,3512,4789,3470,4639,4248,3607,3251,3735,5195,4340],"sn":[984,732,701,956,693,926,848,720,649,746,1037,866]},{"c":"1000037081","k":"Productos para Peinar","r":[0.006,0.0,0.009,0.0,0.0,0.008,0.0,0.0,0.0,0.0,0.0],"p":[0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002],"i":[0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002],"sr":[92,72,87,140,61,107,88,109,55,7,0],"sp":[42,44,46,45,47,47,43,47,48,47,46,45],"sn":[41,42,44,44,45,45,42,45,47,46,44,43]},{"c":"1000037081","k":"Quitamanchas","r":[6.833,3.812,7.778,8.96,3.981,7.274,4.972,8.209,6.326,5.287,6.403],"p":[7.77,5.997,6.485,7.072,7.18,7.479,7.459,8.405,6.594,8.114,6.979,6.23],"i":[6.886,5.314,5.747,6.267,6.362,6.628,6.61,7.448,5.844,7.19,6.185,5.521],"sr":[22734,27617,23854,23991,21097,21511,17692,27542,18336,21433,18381],"sp":[27596,21298,23030,25116,25498,26562,26492,29849,23420,28817,24786,22125],"sn":[24455,18874,20409,22257,22596,23539,23476,26451,20754,25537,21965,19606]},{"c":"1000037081","k":"Refrescos","r":[0.0,0.0,0.0,0.0,0.04,0.021,0.009,0.006,0.0,0.015,0.0],"p":[0.007,0.008,0.008,0.008,0.008,0.008,0.008,0.008,0.009,0.008,0.008,0.008],"i":[0.007,0.007,0.007,0.007,0.007,0.007,0.007,0.007,0.008,0.008,0.007,0.007],"sr":[0,0,0,0,307,186,387,455,466,375,292],"sp":[384,398,416,413,430,426,396,427,442,433,420,408],"sn":[346,359,376,372,388,384,357,386,399,391,379,368]},{"c":"1000037081","k":"Rellenos y Cobertura","r":[0.068,0.027,0.082,0.041,0.096,0.109,0.014,0.109,0.082,0.123,0.0],"p":[0.061,0.064,0.067,0.066,0.069,0.068,0.063,0.069,0.071,0.069,0.067,0.065],"i":[0.059,0.061,0.064,0.063,0.066,0.065,0.061,0.065,0.068,0.066,0.064,0.063],"sr":[864,478,910,524,1049,1311,756,1326,1126,879,972],"sp":[784,814,850,843,878,869,808,873,904,885,857,834],"sn":[748,777,812,805,838,830,771,834,863,845,819,796]},{"c":"1000037081","k":"Salsas","r":[2.301,0.653,2.497,1.687,1.78,3.165,0.296,1.938,1.962,0.892,1.232],"p":[1.795,1.992,1.886,1.601,1.942,2.598,1.553,1.866,2.023,2.145,2.608,2.321],"i":[1.45,1.61,1.524,1.294,1.57,2.099,1.255,1.508,1.635,1.734,2.108,1.876],"sr":[34014,24041,39082,32261,39660,39075,35804,39077,33479,40941,25963],"sp":[39286,43612,41294,35057,42516,56866,34000,40850,44279,46960,57096,50806],"sn":[31751,35247,33374,28333,34362,45959,27479,33015,35786,37953,46145,41061]},{"c":"1000037081","k":"Salsas Culinarias","r":[0.3,0.18,0.288,0.36,0.168,0.408,0.0,0.12,0.324,0.336,0.12],"p":[0.289,0.236,0.285,0.252,0.156,0.254,0.183,0.218,0.219,0.287,0.297,0.146],"i":[0.278,0.227,0.274,0.242,0.15,0.244,0.176,0.21,0.211,0.277,0.286,0.141],"sr":[2301,2078,2879,2321,2819,1991,1804,2802,2426,2829,1990],"sp":[3206,2621,3164,2795,1733,2818,2027,2422,2434,3189,3301,1620],"sn":[3087,2523,3046,2691,1668,2713,1951,2332,2344,3070,3178,1560]},{"c":"1000037081","k":"Shampoo","r":[0.284,0.198,0.123,0.123,0.024,0.078,0.033,0.0,0.0,0.0,0.0],"p":[0.115,0.125,0.1,0.102,0.1,0.091,0.08,0.037,0.038,0.041,0.034,0.068],"i":[0.111,0.121,0.096,0.098,0.096,0.088,0.077,0.036,0.037,0.039,0.033,0.066],"sr":[2998,2300,2909,1869,812,860,950,994,643,213,129],"sp":[2296,2500,1990,2032,1986,1816,1589,736,763,813,681,1366],"sn":[2213,2410,1918,1958,1914,1751,1531,709,735,783,656,1316]},{"c":"1000037081","k":"Suavizantes","r":[5.084,3.239,5.935,3.34,5.047,5.508,3.377,5.35,4.843,5.712,5.116],"p":[6.684,7.619,6.065,6.18,7.129,7.025,7.469,7.575,8.742,8.015,7.867,8.142],"i":[4.559,5.196,4.137,4.215,4.862,4.791,5.094,5.166,5.963,5.467,5.366,5.553],"sr":[24851,31418,41946,33051,24768,29854,24757,35348,25019,24486,23493],"sp":[40718,46414,36948,37649,43428,42792,45498,46143,53257,48829,47924,49600],"sn":[27771,31656,25200,25678,29620,29186,31032,31472,36323,33303,32686,33830]},{"c":"1000037081","k":"Tratamientos","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"i":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"sr":[19,20,20,9,10,0,0,0,0,10,10],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,0,0,0,0,0,0,0,0]},{"c":"1000037081","k":"Untables Domesticos","r":[0.0,0.0,0.0,0.0,1.199,0.731,0.018,0.872,0.437,0.229,0.097],"p":[0.281,0.306,0.331,0.254,0.395,0.296,0.406,0.37,0.354,0.319,0.286,0.21],"i":[0.255,0.277,0.3,0.231,0.358,0.269,0.368,0.336,0.321,0.29,0.259,0.191],"sr":[0,0,0,0,7197,11034,8740,9914,9280,8736,5124],"sp":[5306,5779,6251,4808,7455,5597,7670,6994,6680,6032,5399,3975],"sn":[4813,5242,5670,4361,6762,5076,6957,6344,6059,5471,4897,3606]},{"c":"1000049405","k":"Aceites","r":[8.286,7.625,1.318,0.0,11.149,11.668,3.12,12.382,8.079,5.142,6.836],"p":[7.768,8.476,9.089,7.23,7.595,9.206,7.422,8.125,9.157,7.976,8.251,6.646],"i":[2.529,2.759,2.958,2.353,2.472,2.997,2.416,2.645,2.98,2.596,2.685,2.163],"sr":[116697,108840,169137,61025,77453,57923,80694,46990,84253,43532,45104],"sp":[80066,87360,93674,74518,78282,94885,76497,83746,94374,82205,85036,68496],"sn":[26061,28435,30491,24255,25480,30884,24899,27259,30718,26757,27679,22295]},{"c":"1000049405","k":"Cepillos","r":[0.008,0.049,0.026,0.0,0.011,0.019,0.044,0.027,0.048,0.016,0.0],"p":[0.023,0.024,0.025,0.025,0.026,0.026,0.024,0.026,0.027,0.026,0.026,0.025],"i":[0.017,0.018,0.019,0.018,0.019,0.019,0.018,0.019,0.02,0.019,0.019,0.018],"sr":[4090,3219,1915,2272,2460,2018,2623,4108,2052,1408,2772],"sp":[2576,2676,2796,2770,2885,2858,2656,2870,2971,2909,2818,2742],"sn":[1894,1968,2056,2037,2122,2102,1953,2111,2185,2139,2073,2016]},{"c":"1000049405","k":"Cereales","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.177,0.184,0.242,0.236,0.204,0.21,0.189,0.199,0.188,0.157,0.151,0.172],"i":[0.135,0.141,0.186,0.181,0.156,0.161,0.145,0.153,0.144,0.12,0.115,0.132],"sr":[26132,26849,3770,2566,13260,1434,1446,28,28,0,0],"sp":[3583,3723,4913,4786,4132,4259,3829,4043,3817,3181,3055,3486],"sn":[2745,2852,3764,3667,3166,3263,2933,3098,2924,2438,2341,2671]},{"c":"1000049405","k":"Conservas","r":[0.034,0.134,0.0,0.0,0.0,0.0,0.013,0.0,0.0,0.0,0.034],"p":[0.024,0.026,0.023,0.027,0.029,0.028,0.017,0.021,0.026,0.027,0.032,0.023],"i":[0.014,0.015,0.013,0.016,0.017,0.016,0.01,0.012,0.015,0.015,0.018,0.013],"sr":[2974,4348,2764,2780,0,0,0,0,0,0,0],"sp":[868,935,822,987,1057,1005,602,745,954,973,1138,848],"sn":[499,537,472,567,607,578,346,428,548,559,654,487]},{"c":"1000049405","k":"Cuidado de Piso","r":[0.394,0.545,0.52,0.034,0.47,0.302,0.434,0.447,0.605,0.253,0.31],"p":[0.409,0.444,0.353,0.297,0.285,0.337,0.273,0.323,0.33,0.282,0.311,0.472],"i":[0.36,0.391,0.311,0.262,0.251,0.297,0.241,0.285,0.291,0.248,0.274,0.416],"sr":[6266,5257,5189,7226,2304,5628,7284,7081,5521,6908,6644],"sp":[6818,7399,5890,4955,4761,5625,4562,5390,5512,4702,5184,7868],"sn":[6008,6520,5190,4366,4195,4957,4020,4750,4858,4143,4568,6933]},{"c":"1000049405","k":"Cuidado del aire","r":[0.294,0.125,0.141,0.233,0.147,0.122,0.175,0.319,0.188,0.241,0.266],"p":[0.223,0.164,0.236,0.26,0.218,0.237,0.211,0.232,0.24,0.272,0.251,0.255],"i":[0.163,0.121,0.173,0.191,0.16,0.174,0.155,0.17,0.177,0.2,0.185,0.187],"sr":[3365,3822,4742,5029,3470,3473,4753,4867,5290,4569,6266],"sp":[5123,3781,5429,5977,5007,5447,4862,5335,5532,6255,5786,5862],"sn":[3762,2777,3987,4389,3677,4000,3571,3918,4063,4594,4249,4305]},{"c":"1000049405","k":"Detergentes","r":[36.334,59.256,17.162,15.733,40.859,21.005,30.083,29.655,36.426,24.693,20.973],"p":[27.606,28.622,30.453,29.323,33.112,31.211,30.428,31.749,33.872,32.993,32.304,31.275],"i":[18.364,19.04,20.258,19.506,22.027,20.763,20.242,21.121,22.533,21.948,21.49,20.805],"sr":[284691,223160,247071,250713,160944,130243,148897,150880,130500,147496,135180],"sp":[176078,182558,194238,187028,211199,199072,194080,202506,216048,210443,206047,199480],"sn":[117134,121444,129214,124418,140497,132430,129109,134715,143723,139994,137070,132701]},{"c":"1000049405","k":"Enjuague Bucal","r":[0.0,0.032,0.006,0.0,0.035,0.0,0.063,0.0,0.06,0.028,0.01],"p":[0.021,0.021,0.022,0.022,0.023,0.023,0.021,0.023,0.024,0.023,0.022,0.022],"i":[0.015,0.015,0.016,0.016,0.016,0.016,0.015,0.016,0.017,0.017,0.016,0.016],"sr":[516,499,453,529,46,174,541,751,689,303,86],"sp":[365,379,396,393,409,405,376,407,421,412,400,389],"sn":[260,270,282,280,291,289,268,290,300,294,285,277]},{"c":"1000049405","k":"Galletas","r":[2.218,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.15,0.163,0.173,0.206,0.193,0.216,0.206,0.21,0.205,0.2,0.167,0.176],"i":[0.119,0.129,0.137,0.163,0.153,0.171,0.163,0.167,0.163,0.158,0.132,0.14],"sr":[7516,14701,21400,4884,3435,3681,1236,111,-104,0,0],"sp":[2211,2393,2537,3028,2839,3169,3022,3091,3015,2936,2457,2594],"sn":[1752,1897,2011,2400,2250,2512,2395,2450,2389,2327,1947,2056]},{"c":"1000049405","k":"Insecticidas","r":[0.393,1.33,0.696,0.779,0.869,0.629,0.786,0.427,0.52,0.892,0.818],"p":[0.969,0.869,1.27,1.025,0.528,0.574,0.517,0.447,0.556,1.129,1.073,1.441],"i":[0.719,0.645,0.943,0.761,0.392,0.426,0.383,0.332,0.413,0.838,0.796,1.069],"sr":[17494,24881,29971,24348,15321,11167,19362,16503,22051,19597,29224],"sp":[27126,24312,35550,28685,14768,16052,14459,12517,15568,31597,30023,40325],"sn":[20133,18044,26386,21290,10961,11914,10731,9290,11555,23452,22283,29930]},{"c":"1000049405","k":"Jabon Liquido","r":[0.211,0.0,0.127,0.0,0.176,0.193,0.196,0.183,0.429,0.127,0.316],"p":[0.209,0.255,0.275,0.193,0.156,0.134,0.135,0.167,0.16,0.166,0.146,0.139],"i":[0.155,0.189,0.204,0.143,0.116,0.099,0.1,0.124,0.119,0.123,0.108,0.103],"sr":[1425,1894,3112,1002,1550,1950,1656,1991,2481,3155,1903],"sp":[2346,2852,3084,2157,1752,1496,1512,1870,1794,1861,1636,1561],"sn":[1741,2116,2289,1601,1300,1110,1122,1388,1332,1381,1214,1159]},{"c":"1000049405","k":"Jabones de Lavar","r":[6.185,9.933,17.74,3.109,10.43,4.38,15.404,9.324,5.971,9.28,14.104],"p":[9.985,10.432,10.613,11.576,10.459,11.138,9.284,10.982,10.629,10.094,9.601,6.703],"i":[13.017,13.599,13.835,15.091,13.635,14.52,12.102,14.317,13.856,13.159,12.516,8.738],"sr":[70368,77791,95283,102216,67975,55409,71820,62844,48176,60320,57500],"sp":[76192,79600,80979,88331,79807,84991,70839,83800,81104,77022,73258,51144],"sn":[99326,103768,105567,115152,104039,110797,92348,109245,105730,100408,95501,66673]},{"c":"1000049405","k":"Lavavajillas","r":[1.618,1.638,0.926,2.178,1.32,2.559,2.668,2.623,3.211,2.955,1.293],"p":[2.044,2.183,2.037,2.123,2.271,2.224,1.872,2.22,2.031,2.109,2.119,2.133],"i":[1.553,1.658,1.548,1.613,1.725,1.69,1.422,1.687,1.543,1.602,1.61,1.621],"sr":[9226,9693,9823,9628,10734,11865,15377,14590,15992,11629,15111],"sp":[12162,12989,12122,12633,13512,13235,11138,13211,12088,12550,12607,12693],"sn":[9241,9869,9210,9598,10266,10055,8463,10037,9184,9535,9579,9644]},{"c":"1000049405","k":"Lavavajillas JW","r":[0.0,0.0,0.0,0.0,0.0,1.346,0.204,0.814,0.0,0.0,0.463],"p":[0.303,0.315,0.329,0.326,0.34,0.337,0.313,0.338,0.35,0.343,0.332,0.323],"i":[0.176,0.183,0.191,0.189,0.197,0.195,0.181,0.196,0.203,0.199,0.192,0.187],"sr":[0,0,0,0,0,1007,4471,1700,607,5031,3219],"sp":[2190,2275,2377,2355,2453,2430,2258,2440,2526,2473,2396,2331],"sn":[1269,1318,1377,1364,1421,1408,1308,1413,1463,1433,1388,1350]},{"c":"1000049405","k":"Lejias","r":[28.1,16.461,35.196,11.71,5.179,27.862,21.272,23.148,20.187,25.591,21.63],"p":[22.922,21.825,21.933,22.937,20.521,20.214,19.27,22.432,21.255,20.067,22.897,22.556],"i":[32.61,31.049,31.202,32.63,29.193,28.758,27.415,31.913,30.239,28.548,32.574,32.089],"sr":[36440,36927,33945,37519,33995,40090,72320,54168,33097,48303,54477],"sp":[46329,44110,44329,46357,41474,40855,38947,45338,42959,40558,46277,45588],"sn":[65908,62752,63063,65949,59003,58122,55408,64498,61115,57699,65834,64854]},{"c":"1000049405","k":"Limpiadores Especializados","r":[0.255,0.036,0.168,0.17,0.06,0.1,0.186,0.301,0.257,0.239,0.185],"p":[0.18,0.159,0.142,0.147,0.142,0.139,0.132,0.166,0.139,0.137,0.157,0.164],"i":[0.159,0.141,0.126,0.13,0.126,0.124,0.117,0.147,0.124,0.121,0.139,0.146],"sr":[1628,2358,1896,1440,2129,1652,2852,4063,3887,3691,3001],"sp":[2876,2546,2279,2347,2278,2232,2120,2655,2231,2189,2516,2633],"sn":[2551,2258,2022,2081,2020,1979,1880,2355,1979,1941,2231,2335]},{"c":"1000049405","k":"Limpiadores Heavy Duty","r":[0.589,0.192,0.19,0.733,0.343,0.197,0.861,1.107,0.626,0.856,0.282],"p":[0.414,0.374,0.356,0.418,0.375,0.495,0.408,0.528,0.486,0.425,0.413,0.431],"i":[0.393,0.355,0.338,0.396,0.356,0.47,0.387,0.501,0.461,0.404,0.392,0.409],"sr":[826,1168,2457,1272,1580,2047,1566,2645,2211,1681,3661],"sp":[1466,1323,1262,1479,1329,1754,1445,1869,1721,1506,1462,1526],"sn":[1392,1256,1198,1403,1261,1665,1372,1774,1634,1430,1387,1448]},{"c":"1000049405","k":"Limpiadores Light Duty","r":[2.857,2.187,0.718,1.89,2.381,2.105,3.17,1.521,3.861,2.954,3.483],"p":[2.741,2.669,2.582,2.856,2.373,2.547,2.519,2.601,2.334,2.548,2.45,2.663],"i":[2.127,2.071,2.003,2.216,1.841,1.976,1.954,2.018,1.811,1.977,1.901,2.066],"sr":[5983,4113,5136,6425,6795,5875,3819,8564,7582,8186,10513],"sp":[7301,7109,6876,7608,6320,6784,6709,6927,6217,6785,6526,7092],"sn":[5664,5515,5335,5902,4903,5263,5205,5374,4823,5264,5063,5502]},{"c":"1000049405","k":"Pasta Dental","r":[0.209,0.132,0.151,0.05,0.07,0.092,0.163,0.338,0.526,0.278,0.209],"p":[0.209,0.21,0.21,0.216,0.224,0.214,0.182,0.222,0.235,0.233,0.214,0.169],"i":[0.16,0.161,0.161,0.166,0.172,0.164,0.14,0.17,0.18,0.179,0.164,0.129],"sr":[6862,6720,5104,6843,3019,4195,4756,9327,8284,5997,8340],"sp":[5914,5943,5948,6107,6336,6065,5162,6272,6645,6598,6042,4776],"sn":[4537,4559,4563,4685,4860,4652,3960,4811,5097,5061,4634,3664]},{"c":"1000049405","k":"Postres","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"i":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"sr":[229,271,301,304,85,0,183,0,1128,0,0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,0,0,0,0,0,0,0,0]},{"c":"1000049405","k":"Quitamanchas","r":[3.102,3.332,6.07,0.787,4.201,2.762,6.124,7.538,4.791,4.955,4.256],"p":[6.249,4.823,5.215,5.687,5.774,6.015,5.999,6.759,5.303,6.525,5.612,5.01],"i":[3.759,2.901,3.137,3.421,3.473,3.618,3.609,4.066,3.19,3.925,3.376,3.014],"sr":[19501,13142,16380,17601,17294,21820,27964,24375,24967,19700,25255],"sp":[29869,23053,24927,27185,27598,28750,28674,32307,25349,31190,26827,23947],"sn":[17968,13868,14995,16353,16602,17295,17249,19435,15249,18763,16138,14406]},{"c":"1000049405","k":"Salsas","r":[0.119,0.066,0.068,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.022,0.025,0.023,0.02,0.024,0.032,0.019,0.023,0.025,0.027,0.032,0.029],"i":[0.015,0.017,0.016,0.014,0.016,0.022,0.013,0.016,0.017,0.018,0.022,0.02],"sr":[1322,3320,3104,1911,121,19,0,0,0,0,0],"sp":[773,858,812,690,836,1118,669,803,871,924,1123,999],"sn":[527,585,554,471,571,763,456,548,594,630,766,682]},{"c":"1000049405","k":"Salsas Culinarias","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"i":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"sr":[118,0,124,91,0,0,0,0,0,0,0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,0,0,0,0,0,0,0,0]},{"c":"1000049405","k":"Suavizantes","r":[1.414,1.962,1.49,0.0,0.448,0.0,0.264,0.48,0.668,0.408,0.376],"p":[1.697,1.935,1.54,1.569,1.81,1.784,1.897,1.924,2.22,2.035,1.998,2.068],"i":[0.592,0.675,0.537,0.547,0.631,0.622,0.661,0.671,0.774,0.71,0.697,0.721],"sr":[20429,17655,22604,14480,3294,2479,2937,2896,2895,1881,2794],"sp":[19890,22672,18048,18391,21214,20903,22225,22540,26015,23852,23410,24229],"sn":[6935,7905,6293,6412,7396,7288,7749,7859,9070,8316,8162,8448]},{"c":"1000049405","k":"Untables Domesticos","r":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"i":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"sr":[138,0,68,0,0,0,0,0,0,0,0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,0,0,0,0,0,0,0,0]}],"codis":{"1000037081":{"cr":[3567,3042,3592,3493,4183,3851,3137,4573,3808,4063,3604],"cp":[3822.7,3260.1,3849.5,3743.4,4482.9,4127.1,3361.9,4900.9,4081.0,4354.3,3862.4,4860.1],"cn":[3517.8,3000.0,3542.5,3444.8,4125.3,3797.9,3093.7,4509.9,3755.5,4007.0,3554.3,4472.5],"sr":[745122,737107,862748,611836,596279,662110,559946,755745,579127,668573,657500],"sp":[702400,711726,743284,719613,730357,740087,676131,734464,749350,767348,760450,748207],"sn":[649280,658508,688363,663741,673302,678623,619962,678078,687888,703775,695993,685246]},"1000018617":{"cr":[2170,1981,2189,2165,2142,2202,2146,2192,2142,2053,1975],"cp":[2347.8,2143.4,2368.4,2342.4,2317.6,2382.5,2321.9,2371.6,2317.6,2221.3,2136.9,2163.9],"cn":[2735.1,2496.9,2759.1,2728.8,2699.8,2775.5,2704.9,2762.8,2699.8,2587.6,2489.3,2520.8],"sr":[500870,428838,485952,457408,515384,401232,413274,430618,438040,510560,486470],"sp":[466430,469984,494319,484602,503786,490652,466671,500311,512887,517817,506962,501489],"sn":[544685,550031,575072,566104,587360,574017,543142,585172,597990,600367,588368,579429]},"1000035585":{"cr":[2446,2613,2580,2419,2227,2270,2236,2222,2358,2476,2424],"cp":[2560.5,2735.3,2700.7,2532.2,2331.2,2376.2,2340.6,2326.0,2468.4,2591.9,2537.4,2628.5],"cn":[3100.4,3312.0,3270.2,3066.1,2822.8,2877.3,2834.2,2816.4,2988.8,3138.4,3072.5,3182.8],"sr":[738407,698719,637840,637880,652244,691721,587644,712526,748069,777165,799607],"sp":[727936,723777,762840,738155,717357,711356,665417,727770,727228,765463,753450,778920],"sn":[875887,874144,920188,888137,871893,864306,808805,883779,888493,926226,911691,941568]},"1000049405":{"cr":[991,863,895,1062,977,1014,1048,971,1027,996,956],"cp":[1045.0,910.1,943.8,1119.9,1030.3,1069.3,1105.1,1023.9,1083.0,1050.3,1008.1,1104.1],"cn":[799.6,696.3,722.1,856.9,788.3,818.1,845.6,783.4,828.6,803.6,771.3,844.8],"sr":[644236,590629,685748,562103,427263,364149,476558,418483,401586,393388,411050],"sp":[512122,520846,549288,528767,530248,543390,496643,540682,557732,553121,546024,510609],"sn":[397307,400513,420319,418640,406888,413326,376745,417046,420533,418558,415046,383836]}},"roma":{"per":["Oct-25","Nov-25","Dic-25","Ene-26","Feb-26","Mar-26","Abr-26","May-26","Jun-26","Jul-26","Ago-26","Set-26","Oct-26","Nov-26"],"si":[109.8,141.7,117.8,134.4,130.9,145.8,183.7,192.7,161.2,142.5,151.2,180.0,176.8,200.5],"so":[92.3,98.4,93.7,116.9,102.8,117.0,105.9,125.3,99.3,101.3,99.5,99.6,116.5,112.5]}}</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('datos').textContent);
+  const M = D.meses;
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const suma = a => a.reduce((x, y) => x + (y || 0), 0);
+  const fmt = (v, dec) => v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+  const REAL = { k: 'real', corto: 'Real 2026', color: 'var(--s-real)', dash: '' };
+  const PLAN = { k: 'plan', corto: 'Plan 2027', color: 'var(--s-plan)', dash: '' };
+  const INER = { k: 'iner', corto: 'Crec. natural', color: 'var(--s-iner)', dash: '6 4' };
+  const METRICAS = {
+    t: { boton: 'Volumen Sell In (t)', eje: 'Toneladas', cat: true, tipo: 'suma',
+         series: [{ ...REAL, largo: 'Sell In real 2026' }, { ...PLAN, corto: 'Plan PB', largo: 'Plan PB 2027' }, { ...INER, largo: 'Crecimiento natural 2027' }],
+         v: (x, d) => fmt(x, d) + ' t', eje_v: (x, d) => fmt(x, d),
+         nota: 'Sell In en toneladas. Plan PB y crecimiento natural con la estacionalidad de cada categoría. Dic-26 se omite por estar incompleto.' },
+    s: { boton: 'Sell Out (S/)', eje: 'Miles de S/', cat: true, tipo: 'suma',
+         series: [{ ...REAL, largo: 'Sell Out real 2026' }, { ...PLAN, largo: 'Plan Sell Out 2027' }, { ...INER, largo: 'Crecimiento natural 2027' }],
+         v: x => 'S/ ' + (Math.abs(x) >= 1e6 ? fmt(x / 1e6, 2) + ' MM' : fmt(x / 1e3, 1) + ' mil'), eje_v: x => fmt(x / 1e3, 0),
+         nota: 'Sell Out valorizado (Grow). Plan y crecimiento natural = Sell In × factor SO/SI × precio por tonelada, sin alza de precios.' },
+    c: { boton: 'Clientes con compra', eje: 'Clientes', cat: false, tipo: 'promedio',
+         series: [{ ...REAL, largo: 'Clientes reales 2026' }, { ...PLAN, corto: 'Meta 2027', largo: 'Meta 2027' }, { ...INER, largo: 'Crecimiento natural 2027' }],
+         v: x => fmt(x, 0), eje_v: x => fmt(x, 0),
+         nota: 'Clientes con compra por mes (Grow). Crecimiento natural = soles del crecimiento natural ÷ el mismo ticket. Se miden por codis: el filtro de categorías no aplica.' },
+    k: { boton: 'Ticket por cliente (S/)', eje: 'S/ por cliente', cat: false, tipo: 'ratio',
+         series: [{ ...REAL, largo: 'Ticket real 2026' }, { ...PLAN, largo: 'Ticket plan 2027' }, { ...INER, largo: 'Ticket crecimiento natural 2027' }],
+         v: x => 'S/ ' + fmt(x, 0), eje_v: x => fmt(x, 0),
+         nota: 'Venta Sell Out del mes ÷ clientes con compra. Por codis, el ticket anual es el mismo en el plan y en el crecimiento natural (supuesto); en el total varía por el peso de cada codis. Se mide por codis: el filtro de categorías no aplica.' },
+  };
+  let met = 't', verTodas = false;
+  const selC = new Set(), selK = new Set();
+
+  function chip(texto, activo, onClick, extra) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (extra ? ' ' + extra : '');
+    b.textContent = texto;
+    if (!extra) b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function categoriasDisponibles() {
+    const campo = met === 's' ? 'sp' : 'p', tot = {};
+    D.filas.forEach(f => {
+      if (selC.size && !selC.has(f.c)) return;
+      const v = suma(f[campo]) + (met === 's' ? suma(f.sr) * 1e-6 : 0);
+      if (v > 0) tot[f.k] = (tot[f.k] || 0) + v;
+    });
+    return Object.keys(tot).sort((a, b) => tot[b] - tot[a]);
+  }
+
+  function podarCategorias() {
+    if (!METRICAS[met].cat) return;
+    const disp = new Set(categoriasDisponibles());
+    [...selK].forEach(k => { if (!disp.has(k)) selK.delete(k); });
+  }
+
+  function pintarFiltros() {
+    const fm = $('f-metrica'); fm.replaceChildren();
+    Object.entries(METRICAS).forEach(([k, m]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = m.boton; b.setAttribute('aria-pressed', k === met ? 'true' : 'false');
+      b.addEventListener('click', () => { met = k; podarCategorias(); actualizar(); });
+      fm.appendChild(b);
+    });
+    const fc = $('f-clientes'); fc.replaceChildren();
+    D.clientes.forEach(c => fc.appendChild(chip(c.nombre, selC.has(c.cod), () => {
+      selC.has(c.cod) ? selC.delete(c.cod) : selC.add(c.cod);
+      podarCategorias(); actualizar();
+    })));
+    if (selC.size) fc.appendChild(chip('Todos', false, () => { selC.clear(); actualizar(); }, 'limpiar'));
+    const fk = $('f-categorias'); fk.replaceChildren();
+    if (!METRICAS[met].cat) {
+      const a = document.createElement('span'); a.className = 'aviso';
+      a.textContent = 'No aplica: clientes y ticket se miden por codis.';
+      fk.appendChild(a);
+      return;
+    }
+    const cats = categoriasDisponibles(), TOPE = 10;
+    const visibles = verTodas ? cats : cats.filter((k, n) => n < TOPE || selK.has(k));
+    visibles.forEach(k => fk.appendChild(chip(k, selK.has(k), () => {
+      selK.has(k) ? selK.delete(k) : selK.add(k);
+      actualizar();
+    })));
+    if (cats.length > visibles.length) fk.appendChild(chip('+' + (cats.length - visibles.length) + ' más', false, () => { verTodas = true; actualizar(); }, 'limpiar'));
+    else if (verTodas && cats.length > TOPE) fk.appendChild(chip('Ver menos', false, () => { verTodas = false; actualizar(); }, 'limpiar'));
+    if (selK.size) fk.appendChild(chip('Quitar filtro', false, () => { selK.clear(); actualizar(); }, 'limpiar'));
+  }
+
+  // { real: [11 meses], plan: [12], iner: [12] (crecimiento natural), tot: { real, plan, iner, var } }
+  function agregar() {
+    const cods = D.clientes.map(c => c.cod).filter(c => !selC.size || selC.has(c));
+    const z = n => Array(n).fill(0);
+    if (met === 't' || met === 's') {
+      const [kr, kp, kn] = met === 't' ? ['r', 'p', 'i'] : ['sr', 'sp', 'sn'];
+      const A = { real: z(11), plan: z(12), iner: z(12) };
+      D.filas.forEach(f => {
+        if (!cods.includes(f.c) || (selK.size && !selK.has(f.k))) return;
+        f[kr].forEach((v, j) => { A.real[j] += v; });
+        f[kp].forEach((v, j) => { A.plan[j] += v; });
+        f[kn].forEach((v, j) => { A.iner[j] += v; });
+      });
+      A.tot = { real: suma(A.real), plan: suma(A.plan), iner: suma(A.iner),
+                var: suma(A.plan.slice(0, 11)) / suma(A.real) - 1 };
+      return A;
+    }
+    const cr = z(11), cp = z(12), cn = z(12), sr = z(11), sp = z(12), sn = z(12);
+    cods.forEach(c => {
+      const d = D.codis[c];
+      d.cr.forEach((v, j) => { cr[j] += v; }); d.cp.forEach((v, j) => { cp[j] += v; }); d.cn.forEach((v, j) => { cn[j] += v; });
+      d.sr.forEach((v, j) => { sr[j] += v; }); d.sp.forEach((v, j) => { sp[j] += v; }); d.sn.forEach((v, j) => { sn[j] += v; });
+    });
+    if (met === 'c') {
+      return { real: cr, plan: cp, iner: cn, tot: { real: suma(cr) / 11, plan: suma(cp) / 12, iner: suma(cn) / 12,
+               var: suma(cp.slice(0, 11)) / suma(cr) - 1 } };
+    }
+    const div = (a, b) => a.map((v, j) => b[j] ? v / b[j] : 0);
+    return { real: div(sr, cr), plan: div(sp, cp), iner: div(sn, cn),
+             tot: { real: suma(sr) / suma(cr), plan: suma(sp) / suma(cp), iner: suma(sn) / suma(cn),
+                    var: (suma(sp.slice(0, 11)) / suma(cp.slice(0, 11))) / (suma(sr) / suma(cr)) - 1 } };
+  }
+
+  function pintarTotales(A) {
+    const m = METRICAS[met], cont = $('totales'); cont.replaceChildren();
+    const etq = m.tipo === 'suma' ? ['ene-nov', 'año'] : ['promedio ene-nov', 'promedio año'];
+    const caja = (v, txt, s) => {
+      const d = document.createElement('div');
+      const vv = document.createElement('div'); vv.className = 'v'; vv.textContent = v;
+      const l = document.createElement('div'); l.className = 'l';
+      if (s) {
+        const k = document.createElement('span'); k.className = 'key' + (s.dash ? ' dash' : ''); k.style.borderColor = s.color;
+        l.appendChild(k);
+      }
+      l.appendChild(document.createTextNode(txt));
+      d.append(vv, l); cont.appendChild(d);
+    };
+    const dec = A.tot.plan < 100 ? 1 : 0;
+    caja(m.v(A.tot.real, dec), m.series[0].largo + ' (' + etq[0] + ')', m.series[0]);
+    caja(m.v(A.tot.plan, dec), m.series[1].largo + ' (' + etq[1] + ')', m.series[1]);
+    if (A.iner) caja(m.v(A.tot.iner, dec), m.series[2].largo + ' (' + etq[1] + ')', m.series[2]);
+    const signo = A.tot.var >= 0 ? '+' : '−';
+    caja(isFinite(A.tot.var) ? signo + fmt(Math.abs(A.tot.var) * 100, 1) + '%' : '—', 'Plan vs. real, mismos meses (ene-nov)');
+  }
+
+  function pasoBonito(rango) {
+    const bruto = rango / 5, pot = Math.pow(10, Math.floor(Math.log10(bruto)));
+    const n = bruto / pot;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * pot;
+  }
+
+  function el(tag, attrs, padre) {
+    const e = document.createElementNS(NS, tag);
+    Object.entries(attrs).forEach(([a, v]) => e.setAttribute(a, v));
+    if (padre) padre.appendChild(e);
+    return e;
+  }
+
+  function lineas(svg, series, A, x, y) {
+    series.forEach(s => {
+      const pts = A[s.k].map((v, j) => `${x(j).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      el('polyline', { points: pts, fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-dasharray': s.dash,
+        'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+    });
+  }
+
+  function etiquetasFinales(svg, series, A, x, y, xEtq) {
+    const fin = series.map(s => ({ s, y: y(A[s.k][A[s.k].length - 1]) })).sort((a, b) => a.y - b.y);
+    for (let n = 1; n < fin.length; n++) if (fin[n].y - fin[n - 1].y < 14) fin[n].y = fin[n - 1].y + 14;
+    fin.forEach(f => { el('text', { x: xEtq, y: f.y + 4, 'font-size': 11, fill: '#1f1f1f' }, svg).textContent = f.s.corto; });
+  }
+
+  function ejes(c) {
+    for (let v = c.ymin; v <= c.ymax + 1e-9; v += c.paso) {
+      el('line', { x1: c.ml, x2: c.ml + c.pw, y1: c.y(v), y2: c.y(v), stroke: v === c.ymin ? '#C9CDD2' : 'var(--grid)', 'stroke-width': 1 }, c.svg);
+      el('text', { x: c.ml - 8, y: c.y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5f6368' }, c.svg).textContent = c.fmtEje(v);
+    }
+    if (c.titulo) el('text', { x: 12, y: c.mt + c.ph / 2, 'font-size': 11, fill: '#5f6368', 'text-anchor': 'middle',
+      transform: `rotate(-90 12 ${c.mt + c.ph / 2})` }, c.svg).textContent = c.titulo;
+    c.etiquetas.forEach((m, j) => {
+      el('text', { x: c.x(j), y: c.H - 10, 'text-anchor': 'middle', 'font-size': 11, fill: '#5f6368' }, c.svg).textContent = m;
+    });
+  }
+
+  function pintarGrafico(A) {
+    const m = METRICAS[met], series = m.series.filter(s => A[s.k]);
+    const cont = $('grafico');
+    cont.querySelectorAll('svg').forEach(s => s.remove());
+    const W = 960, H = 330, ml = 60, mr = 84, mt = 14, mb = 32;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const vals = series.flatMap(s => A[s.k]);
+    const maxV = Math.max(1e-9, ...vals), minV = Math.min(...vals);
+    // volumen y soles desde cero; clientes y ticket con eje ajustado para leer la variación mensual
+    let ymin = 0, paso = pasoBonito(maxV * 1.08);
+    if (m.tipo !== 'suma') {
+      paso = pasoBonito(Math.max(maxV - minV, maxV * 0.1) * 1.3);
+      ymin = Math.max(0, Math.floor((minV - paso * 0.3) / paso) * paso);
+    }
+    const ymax = Math.ceil(maxV * 1.04 / paso) * paso;
+    const dec = paso < 1 ? 2 : paso < 10 ? 1 : 0;
+    const x = j => ml + pw * (j + 0.5) / 12;
+    const y = v => mt + ph - ph * (v - ymin) / (ymax - ymin);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Proyección mensual: ' + m.boton });
+    cont.insertBefore(svg, $('tip'));
+    ejes({ svg, ml, pw, mt, ph, H, ymin, ymax, paso, y, x, etiquetas: M, fmtEje: v => m.eje_v(v, dec), titulo: m.eje });
+    lineas(svg, series, A, x, y);
+    etiquetasFinales(svg, series, A, x, y, ml + pw + 8);
+    const cross = el('line', { y1: mt, y2: mt + ph, stroke: '#8C8C8C', 'stroke-width': 1, visibility: 'hidden' }, svg);
+    const puntos = series.map(s => el('circle', { r: 4.5, fill: s.color, stroke: '#fff', 'stroke-width': 2, visibility: 'hidden' }, svg));
+    const zona = el('rect', { x: ml, y: mt, width: pw, height: ph, fill: '#000', 'fill-opacity': 0, tabindex: 0,
+      'aria-label': 'Use las flechas para recorrer los meses' }, svg);
+    const tip = $('tip');
+    let actual = null;
+    function mostrar(j) {
+      actual = j;
+      cross.setAttribute('x1', x(j)); cross.setAttribute('x2', x(j)); cross.setAttribute('visibility', 'visible');
+      tip.replaceChildren();
+      const t = document.createElement('div'); t.className = 't'; t.textContent = M[j]; tip.appendChild(t);
+      series.forEach((s, n) => {
+        const v = A[s.k][j];
+        const r = document.createElement('div'); r.className = 'r';
+        const k = document.createElement('span'); k.className = 'key' + (s.dash ? ' dash' : ''); k.style.borderColor = s.color;
+        const b = document.createElement('b'); b.textContent = v === undefined ? '—' : m.v(v, dec + 1);
+        const l = document.createElement('span'); l.textContent = s.largo;
+        r.append(k, b, l); tip.appendChild(r);
+        if (v === undefined) { puntos[n].setAttribute('visibility', 'hidden'); return; }
+        puntos[n].setAttribute('cx', x(j)); puntos[n].setAttribute('cy', y(v)); puntos[n].setAttribute('visibility', 'visible');
+      });
+      tip.style.display = 'block';
+      const escala = cont.clientWidth / W;
+      let left = x(j) * escala + 14;
+      if (left + tip.offsetWidth > cont.clientWidth) left = x(j) * escala - tip.offsetWidth - 14;
+      tip.style.left = left + 'px';
+      tip.style.top = (mt * escala + 4) + 'px';
+    }
+    function ocultar() {
+      actual = null; tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden');
+      puntos.forEach(p => p.setAttribute('visibility', 'hidden'));
+    }
+    zona.addEventListener('pointermove', ev => {
+      const r = svg.getBoundingClientRect();
+      const px = (ev.clientX - r.left) * W / r.width;
+      mostrar(Math.max(0, Math.min(11, Math.round((px - ml) / (pw / 12) - 0.5))));
+    });
+    zona.addEventListener('pointerleave', ocultar);
+    zona.addEventListener('blur', ocultar);
+    zona.addEventListener('focus', () => mostrar(actual ?? 0));
+    zona.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowRight') { mostrar(Math.min(11, (actual ?? -1) + 1)); ev.preventDefault(); }
+      if (ev.key === 'ArrowLeft') { mostrar(Math.max(0, (actual ?? 12) - 1)); ev.preventDefault(); }
+      if (ev.key === 'Escape') ocultar();
+    });
+  }
+
+  function pintarTabla(A) {
+    const m = METRICAS[met], series = m.series.filter(s => A[s.k]);
+    const maxV = Math.max(...series.flatMap(s => A[s.k]));
+    const enMiles = met === 's';
+    const dec = enMiles ? 1 : maxV < 10 ? 2 : maxV < 100 ? 1 : 0;
+    const f = v => fmt(enMiles ? v / 1e3 : v, dec);
+    const tb = $('tabla'); tb.replaceChildren();
+    const th = tb.createTHead().insertRow();
+    const col0 = { t: 'Serie (t)', s: 'Serie (miles de S/)', c: 'Serie (clientes)', k: 'Serie (S/ por cliente)' }[met];
+    [col0, ...M, m.tipo === 'suma' ? 'Total' : 'Promedio'].forEach((h, n) => {
+      const c = document.createElement('th'); c.textContent = h; if (n) c.className = 'n'; th.appendChild(c);
+    });
+    const body = tb.createTBody();
+    series.forEach(s => {
+      const r = body.insertRow();
+      r.insertCell().textContent = s.largo;
+      for (let j = 0; j < 12; j++) {
+        const c = r.insertCell(); c.className = 'n';
+        c.textContent = A[s.k][j] === undefined ? '—' : f(A[s.k][j]);
+      }
+      const ct = r.insertCell(); ct.className = 'n'; ct.style.fontWeight = 'bold';
+      ct.textContent = f(A.tot[s.k]);
+    });
+  }
+
+  function actualizar() {
+    pintarFiltros();
+    const A = agregar();
+    pintarTotales(A);
+    pintarGrafico(A);
+    pintarTabla(A);
+    $('nota-metrica').textContent = METRICAS[met].nota;
+  }
+
+  // ROMA Ica: SI vs SO mensual
+  function pintarRoma() {
+    const R = D.roma, n = R.per.length;
+    const W = 520, H = 230, ml = 40, mr = 62, mt = 12, mb = 28, pw = W - ml - mr, ph = H - mt - mb;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'ROMA Ica: Sell In vs Sell Out mensual en toneladas' });
+    $('g-roma').appendChild(svg);
+    const ymax = 250, paso = 50;
+    const x = j => ml + pw * (j + 0.5) / n;
+    const y = v => mt + ph - ph * v / ymax;
+    const abr = R.per.indexOf('Abr-26');
+    if (abr >= 0) {
+      el('rect', { x: x(abr) - pw / n / 2, y: mt, width: x(n - 1) - x(abr) + pw / n, height: ph, fill: '#F5F7FA' }, svg);
+      el('text', { x: x(abr) - pw / n / 2 + 6, y: mt + 12, 'font-size': 10.5, fill: '#5f6368' }, svg).textContent = 'Desde abr-26: SO/SI 0.62';
+    }
+    ejes({ svg, ml, pw, mt, ph, H, ymin: 0, ymax, paso, y, x, etiquetas: R.per.map((p, j) => j % 2 ? '' : p),
+           fmtEje: v => fmt(v, 0), titulo: null });
+    const series = [{ k: 'si', corto: 'Sell In', color: 'var(--s-plan)', dash: '' }, { k: 'so', corto: 'Sell Out', color: 'var(--s-real)', dash: '' }];
+    lineas(svg, series, R, x, y);
+    etiquetasFinales(svg, series, R, x, y, ml + pw + 6);
+    series.forEach(s => R[s.k].forEach((v, j) => {
+      const c = el('circle', { cx: x(j), cy: y(v), r: 3.5, fill: s.color, stroke: '#fff', 'stroke-width': 1.5 }, svg);
+      el('title', {}, c).textContent = `${R.per[j]} · ${s.corto}: ${fmt(v, 1)} t`;
+    }));
+  }
+
+  actualizar();
+  pintarRoma();
+  window.addEventListener('resize', () => { $('tip').style.display = 'none'; });
+})();
+</script>
+</body>
+</html>
