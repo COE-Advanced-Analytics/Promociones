@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Caso 2 – Diagnóstico IHAT suavizante y propuesta de piloto</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+html,body{margin:0;background:#2B3243;}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 0;}
+.frame{width:1920px;transform-origin:top left;}
+section.slide { padding: 96px 120px; background: #F6F5F1; color: #16213A; font-family: 'Inter', Arial, sans-serif; font-size: 24px; display: flex; flex-direction: column; gap: 24px; }
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 24px; font-weight: 600; color: #2558B8; letter-spacing: 0.04em; text-transform: uppercase; margin: 0; }
+h2 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1; color: #16213A; margin: 0; }
+h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1; color: #16213A; margin: 0 0 12px 0; }
+p { font-size: 24px; line-height: 1.3; color: #4A5368; margin: 0; }
+ul, ol { margin: 0; padding-left: 28px; }
+li { font-size: 24px; line-height: 1.3; color: #4A5368; margin-bottom: 6px; }
+.strip { display: flex; gap: 24px; }
+.verdict { flex: 1; padding: 16px 24px; border-radius: 12px; border-left: 8px solid #2558B8; }
+.verdict p { color: #16213A; }
+.v-ok { background: #E1EAFA; border-left-color: #2558B8; }
+.v-cond { background: #FAE8D4; border-left-color: #C46A14; }
+.v-no { background: #E6E4DE; border-left-color: #5F6675; }
+.cols { display: flex; gap: 24px; }
+.box { background: #FBFBF8; border: 2px solid #E0DDD4; border-radius: 12px; padding: 20px 24px; }
+.grow1 { flex: 1; }
+.grow12 { flex: 1.2; }
+table { border-collapse: collapse; width: 100%; }
+th, td { font-size: 24px; line-height: 1.3; text-align: left; padding: 8px 10px; border-bottom: 1px solid #E0DDD4; color: #4A5368; }
+th { color: #16213A; font-weight: 600; }
+tr.key td { background: #E1EAFA; color: #16213A; font-weight: 600; }
+tr.ref td { font-style: italic; }
+.note { margin-top: 12px; }
+.pend { display: flex; gap: 48px; }
+.pend ol { flex: 1; }
+.steps { display: flex; gap: 24px; }
+.step { flex: 1; background: #16213A; border-radius: 12px; padding: 20px 24px; }
+.step h3 { color: #F6F5F1; }
+.step p { color: #C9D3E6; }
+.rule { padding: 12px 20px; border-radius: 10px; border-left: 8px solid #2558B8; margin-bottom: 12px; }
+.rule p { color: #16213A; }
+.r-ok { background: #E1EAFA; border-left-color: #2558B8; }
+.r-gray { background: #FAE8D4; border-left-color: #C46A14; }
+.r-no { background: #E6E4DE; border-left-color: #5F6675; }
+.fadein { animation: fadeup 0.5s ease-out both; }
+.d1 { animation-delay: 0.15s; }
+.d2 { animation-delay: 0.3s; }
+@keyframes fadeup { from { opacity: 0; transform: translateY(12px); } }
+
+section.slide{width:1920px;min-height:1080px;box-sizing:border-box;box-shadow:0 8px 32px rgba(0,0,0,.35);}
+@media print{@page{size:1920px 1080px;margin:0} html,body{background:none} .wrap{padding:0;gap:0} .frame{transform:none!important;height:auto!important} section.slide{box-shadow:none;page-break-after:always}}
+tr.z-ok td{background:#E1EAFA;color:#16213A;}
+tr.z-gray td{background:#FAE8D4;color:#16213A;}
+tr.z-no td{background:#E6E4DE;color:#16213A;}
+.zones td:first-child{white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="frame">
+<section class="slide" id="veredicto" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Caso 2 · IHAT suavizante Marsella, mayo 2026 · 1 producto en 15 versiones × ~150</p>
+<h2>La base sirve con condiciones</h2>
+</div>
+<div class="strip fadein">
+<div class="verdict v-ok"><p><b>Sirve</b> para probar el método: 15 versiones probadas por grupos equivalentes, base limpia y con señal medible.</p></div>
+<div class="verdict v-cond"><p><b>Con condiciones:</b> faltan el diccionario y el control; hay que marcar el 21% de respuestas planas y no usar IC1 top 2.</p></div>
+<div class="verdict v-no"><p><b>No sirve</b> para calibrar detergentes: es una sola categoría y no trae atributos de producto.</p></div>
+</div>
+<div class="cols fadein d1">
+<div class="box grow1">
+<h3>Calidad</h3>
+<ul>
+<li>0 duplicados reales</li>
+<li>0 errores en 12 filtros de salto</li>
+<li>21,1% (477) marcan igual los 14 atributos</li>
+<li>Se reparten parejo entre celdas: no sesgan la comparación, inflan el nivel → marcar, no eliminar</li>
+<li>Sin duración de entrevista</li>
+</ul>
+</div>
+<div class="box grow1">
+<h3>Diccionario</h3>
+<ul>
+<li>79% de las variables codificadas sin etiqueta (165 de 210)</li>
+<li>Celdas 1–15 sin identificar versión ni control</li>
+<li>Sin anclas de escalas, marcas ni NSE</li>
+<li>Códigos ≥1000 sin definir: 53% de las menciones en C3</li>
+</ul>
+</div>
+<div class="box grow12">
+<h3>Señal por celda</h3>
+<table>
+<tr><th>Métrica</th><th>Rango</th><th>¿Discrimina?</th></tr>
+<tr><td>C1 top 2</td><td>60–79%</td><td>Sí, débil (p 0,02)</td></tr>
+<tr><td>IC1 top 2</td><td>85–95%</td><td>No: techo (p 0,48)</td></tr>
+<tr class="key"><td>IC1 top box</td><td>46–69%</td><td>Sí (p &lt;0,001)</td></tr>
+<tr><td>C7 top box</td><td>33–53%</td><td>Sí (p 0,02)</td></tr>
+</table>
+<p class="note">Principal: IC1 top box · margen ±7–8 pts</p>
+</div>
+</div>
+<div class="box fadein d2">
+<h3>Pendientes para Vanessa</h3>
+<div class="pend">
+<ol>
+<li>Qué versión es cada celda y cuál es el control</li>
+<li>Action standard y decisión que se tomó</li>
+<li>Etiquetas faltantes (aclarar FA6 y FA7)</li>
+</ol>
+<ol start="4">
+<li>Códigos ≥1000 y versiones del módulo de aroma</li>
+<li>Cuestionario, informe final y tablas</li>
+<li>Histórico de detergentes y fichas técnicas</li>
+</ol>
+</div>
+</div>
+</section>
+</div>
+<div class="frame">
+<section class="slide" id="piloto">
+<div class="head">
+<p class="eyebrow">Propuesta de piloto · umbral fijado antes de correr</p>
+<h2>¿Reales + sintético deciden igual que 150 reales?</h2>
+</div>
+<div class="steps fadein">
+<div class="step"><h3>1 · Submuestra real</h3><p>50 y 75 por celda, estratificadas por marca habitual</p></div>
+<div class="step"><h3>2 · Completar</h3><p>Hasta 150 por celda con clientes digitales de perfil real</p></div>
+<div class="step"><h3>3 · Comparar</h3><p>A: solo esos reales. B: los mismos reales + sintético. Ambos vs. 150 reales</p></div>
+<div class="step"><h3>4 · Decidir por celda</h3><p>Mejor / igual / peor que el resto; luego pasa o no pasa vs. control</p></div>
+</div>
+<div class="cols fadein d1">
+<div class="box grow1">
+<h3>Línea base A: solo reales</h3>
+<p>IC1 top box vs. 150 reales · 500 repeticiones</p>
+<table>
+<tr><th>Reales por celda</th><th>Error prom.</th><th>Acuerdo de decisión</th></tr>
+<tr><td>50</td><td>4,5 pts</td><td>83%</td></tr>
+<tr><td>75</td><td>3,3 pts</td><td>88%</td></tr>
+</table>
+<p class="note">Son optimistas: comparten datos con los 150. Solo sirven para comparar A vs. B con los mismos reales, no una fila con otra.</p>
+<p class="note"><b>Métricas:</b> principal IC1 top box; secundarias C7 top box y C1 top 2.</p>
+</div>
+<div class="box grow12">
+<h3>Umbral: B frente a A con los mismos reales</h3>
+<table class="zones">
+<tr><th>Resultado</th><th>50 reales + sintético</th><th>75 reales + sintético</th></tr>
+<tr class="z-no"><td><b>Se descarta</b></td><td>Error ≥4,5 pts o alguna decisión invertida</td><td>Error ≥3,3 pts o alguna decisión invertida</td></tr>
+<tr class="z-ok"><td><b>Aporta</b></td><td>Error ≤3,4 pts y acuerdo ≥83%</td><td>Error ≤2,5 pts y acuerdo ≥88%</td></tr>
+<tr class="z-gray"><td><b>Zona gris</b></td><td>Todo lo demás: error entre 3,4 y 4,5 pts, o acuerdo &lt;83%</td><td>Todo lo demás: error entre 2,5 y 3,3 pts, o acuerdo &lt;88%</td></tr>
+</table>
+<p class="note">Aporta = al menos 25% menos error que A, sin perder acuerdo. Decisión invertida = una celda pasa de mejor a peor o al revés.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+function fit(){var w=Math.min(window.innerWidth-48,1920),k=w/1920;document.querySelectorAll('.frame').forEach(function(f){f.style.transform='scale('+k+')';f.style.width='1920px';f.style.height=(f.firstElementChild.offsetHeight*k)+'px';f.style.marginRight=(w-1920)+'px';});}
+window.addEventListener('resize',fit);window.addEventListener('load',fit);fit();
+</script>
+</body>
+</html>
